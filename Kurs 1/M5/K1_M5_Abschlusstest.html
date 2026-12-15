@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs 1 · Modul 5 – Abschlusstest</title>
+<style>
+:root { --ink:#23272E; --navy:#23272E; --accent:#B83A2B; --soft:#F5F5F3; --line:#E6E6E3; --muted:#5B616B; --ok:#2E7D4F; --okbg:#E6F3EB; --bad:#A8580F; --badbg:#FCF1E4; }
+* { box-sizing:border-box; }
+body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color:var(--ink); line-height:1.5; font-size:18px; }
+main { max-width:820px; margin:0 auto; padding:24px 20px 60px; }
+.kicker { color:var(--muted); font-size:15px; }
+h1 { color:var(--navy); margin:4px 0 12px; font-size:30px; }
+.intro { background:var(--soft); border-radius:12px; padding:12px 16px; margin-bottom:20px; }
+.intro [lang=uk] { display:block; color:var(--muted); font-size:16px; }
+.q { background:var(--soft); border-radius:12px; padding:14px 18px; margin-bottom:14px; border:2px solid transparent; }
+.q.ok { border-color:var(--ok); background:var(--okbg); }
+.q.bad { border-color:var(--bad); background:var(--badbg); }
+.q h2 { font-size:18px; margin:0 0 4px; }
+.q .type { font-size:14px; color:var(--muted); margin-bottom:6px; }
+.q label { display:flex; gap:10px; align-items:flex-start; padding:6px 8px; border-radius:6px; cursor:pointer; background:#fff; margin-bottom:6px; }
+.q input { margin-top:5px; transform:scale(1.2); }
+.q label.correct { outline:2px solid var(--ok); }
+.why { display:none; font-size:15px; margin-top:6px; }
+.done .why { display:block; }
+button { font-family:inherit; font-size:17px; padding:10px 22px; border-radius:22px; border:0; cursor:pointer; }
+#submit { background:var(--navy); color:#fff; }
+#again { background:#fff; color:var(--navy); border:1px solid var(--line); display:none; margin-left:8px; }
+#result { display:none; border-radius:12px; padding:16px 20px; margin:20px 0; font-size:20px; }
+#result.pass { background:var(--okbg); border:2px solid var(--ok); }
+#result.fail { background:#FFF4E5; border:2px solid var(--accent); }
+#result [lang=uk] { display:block; font-size:16px; color:var(--muted); }
+#missing { color:var(--bad); font-size:16px; margin-left:10px; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="mglc-design-a">
+/* MGLC Design A (Dez. 2026) – Onboarding, alle Seiten */
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+button, select, input, textarea { font-family: inherit; }
+.brandbar { border-bottom:1px solid #E6E6E3; background:#fff; }
+.brandbar .inner { max-width:820px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.brandbar .logo { position:relative; width:30px; height:30px; flex:none; }
+.brandbar .logo i { position:absolute; display:block; }
+.brandbar .logo i:first-child { left:0; bottom:0; width:23px; height:23px; background:#B83A2B; border-radius:3px; }
+.brandbar .logo i:last-child { right:0; top:0; width:12px; height:12px; background:#5B616B; border-radius:2px; }
+.brandbar .name { display:flex; flex-direction:column; line-height:1.15; color:#23272E; }
+.brandbar .name b { font-size:16px; }
+.brandbar .name small { font-size:13px; color:#5B616B; }
+.kicker { color:#B83A2B !important; font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
+.merke, .merkbox { background:#F8E6E3; border:0; border-radius:12px; }
+.merke-lbl { background:#B83A2B; border-radius:999px; padding:2px 12px; }
+.check, #submit { border-radius:8px; min-height:44px; }
+#total { border-radius:16px; }
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="inner"><span class="logo" aria-hidden="true"><i></i><i></i></span><span class="name"><b>Onboarding Spedition</b><small>Kurs 1 · Landverkehr</small></span></div></div>
+<main>
+  <div class="kicker">Kurs 1 · Modul 5 Sammelgut</div>
+  <h1>Abschlusstest: Sammelgut</h1>
+  <div class="intro">16 Fragen. Bei manchen Fragen sind mehrere Antworten richtig, das steht dann über der Frage. Du hast bestanden, wenn du mindestens 12 Punkte erreichst (75 %).
+    <span lang="uk">16 запитань. У деяких запитаннях правильних відповідей кілька – це вказано над запитанням. Тест складено, якщо ти набереш щонайменше 12 балів (75 %).</span></div>
+  <div id="result"></div>
+  <form id="test"></form>
+  <p><button id="submit" type="button">Test abgeben</button><button id="again" type="button">Test wiederholen</button><span id="missing"></span></p>
+</main>
+<script>
+const Q = [{"t": "sc", "q": "Welches Papier gilt für die ganze Sammelladung im Hauptlauf?", "o": ["der Frachtbrief", "das Bordero", "die Ladeliste", "der Lieferschein"], "a": [0], "why": "Der Frachtbrief gilt für die ganze Ladung. Für einen Hauptlauf gibt es einen Frachtbrief."}, {"t": "sc", "q": "Zwischen wem dokumentiert der Frachtbrief im Hauptlauf den Frachtvertrag?", "o": ["Versandspediteur und Frachtführer", "Versender und Empfänger", "Versandspediteur und Empfangsspediteur", "Frachtführer und Empfänger"], "a": [0], "why": "Der Versandspediteur ist der Absender, der Frachtführer führt den Hauptlauf durch."}, {"t": "sc", "q": "Für wen ist das Bordero bestimmt?", "o": ["für den Empfangsspediteur", "für den Versender", "für die Zollbehörde", "für den Fahrer im Vorlauf"], "a": [0], "why": "Das Bordero listet die Sendungen für den Empfangsspediteur auf."}, {"t": "mc", "q": "Wofür braucht der Empfangsspediteur das Bordero?", "o": ["für die Planung der Auslieferungstouren", "für die Abrechnung mit dem Versandspediteur", "für die Hinweise wie Nachnahme und Avis", "für die Maut"], "a": [0, 1, 2], "why": "Das Bordero ist Grundlage für Zustellung und Abrechnung und enthält die Hinweise zu jeder Sendung."}, {"t": "sc", "q": "Was zeigt die Ladeliste?", "o": ["welche Sendung auf welche Wechselbrücke und welchen Stellplatz kommt", "die Preise der Sendungen", "den Frachtvertrag", "die Lenkzeiten des Fahrers"], "a": [0], "why": "Die Ladeliste (Verladeliste) ist der Plan für Lager und Fahrer."}, {"t": "tf", "q": "In der Ladeliste stehen die Preise der Sendungen.", "o": ["richtig", "falsch"], "a": [1], "why": "Preise und andere kaufmännische Angaben stehen nicht in der Ladeliste."}, {"t": "sc", "q": "Was zeigt die Frankatur?", "o": ["wer die Kosten trägt", "wann die Sendung ankommt", "wie schwer die Sendung ist", "welcher Fahrer fährt"], "a": [0], "why": "Die Frankatur zeigt, wer die Kosten trägt."}, {"t": "sc", "q": "Was heißt „frei Haus“?", "o": ["Der Versender zahlt alle Kosten bis zum Empfänger.", "Der Empfänger zahlt die Kosten.", "Die Sendung ist kostenlos.", "Der Empfangsspediteur zahlt."], "a": [0], "why": "Frei Haus: Der Versender zahlt. Unfrei: Der Empfänger zahlt."}, {"t": "sc", "q": "Was heißt „unfrei“?", "o": ["Der Empfänger zahlt die Kosten.", "Der Versender zahlt alle Kosten.", "Die Sendung darf nicht zugestellt werden.", "Die Sendung ist beschädigt."], "a": [0], "why": "Bei unfrei stellt der Empfangsspediteur die Kosten dem Empfänger in Rechnung."}, {"t": "sc", "q": "Was unterscheidet die Frankatur von den Incoterms?", "o": ["Die Frankatur regelt, wer den Spediteur bezahlt; die Incoterms regeln Kosten und Risiko im Kaufvertrag.", "Die Frankatur gilt nur international, die Incoterms nur national.", "Frankatur und Incoterms sind dasselbe.", "Die Incoterms stehen im Bordero, die Frankatur im Kaufvertrag."], "a": [0], "why": "Incoterms: Kaufvertrag zwischen Verkäufer und Käufer. Frankatur: Speditionsauftrag und Bordero – wer bezahlt den Spediteur?"}, {"t": "sc", "q": "Der Kaufvertrag lautet auf EXW. Welche Frankatur passt in der Regel?", "o": ["unfrei", "frei Haus", "Nachnahme", "Avis"], "a": [0], "why": "Bei EXW bezahlt der Käufer den Transport – die Sendung ist in der Regel unfrei. Bei DAP ist sie frei Haus."}, {"t": "sc", "q": "Im Bordero steht „Nachnahme 850,00 EUR“. Was macht der Empfangsspediteur?", "o": ["Er kassiert 850,00 EUR beim Empfänger, bevor er ausliefert.", "Er zahlt 850,00 EUR an den Empfänger.", "Er schickt die Rechnung an den Versender.", "Er ruft den Empfänger nur an."], "a": [0], "why": "Nachnahme: erst kassieren, dann ausliefern."}, {"t": "sc", "q": "Was bedeutet ein Avis?", "o": ["Die Zustellung wird vorher angekündigt.", "Die Sendung wird zurückgeschickt.", "Der Empfänger zahlt die Kosten.", "Die Sendung wird gestapelt."], "a": [0], "why": "Beim Avis kündigt der Empfangsspediteur die Zustellung vorher an, meistens per Telefon oder E-Mail."}, {"t": "sc", "q": "Was ist der Nachtsprung?", "o": ["tagsüber abholen, nachts Hauptlauf, morgens zustellen", "ein Hauptlauf mit zwei Fahrern", "eine Pause in der Nacht", "Zustellung am Abend"], "a": [0], "why": "So erreichen Sammelgutnetze Laufzeiten von 24 Stunden."}, {"t": "sc", "q": "Was passiert beim Begegnungsverkehr am Treffpunkt?", "o": ["Die Fahrer tauschen ihre Wechselbrücken.", "Die Fahrer tauschen ihre Lkw-Papiere und fahren weiter.", "Die Sendungen werden umgeschlagen und sortiert.", "Ein dritter Fahrer übernimmt."], "a": [0], "why": "Die Fahrer tauschen die Wechselbrücken (Umbrücken) und fahren zurück."}, {"t": "mc", "q": "Welche Vorteile hat der Begegnungsverkehr?", "o": ["Die Fahrer sind morgens wieder zu Hause.", "Es gibt keine Übernachtungskosten.", "Die Lenkzeiten lassen sich gut einhalten.", "Es fällt keine Maut an."], "a": [0, 1, 2], "why": "Maut fällt trotzdem an – die anderen drei sind die Vorteile."}, {"t": "tf", "q": "Das Umbrücken zählt als Pause.", "o": ["richtig", "falsch"], "a": [1], "why": "Das Umbrücken ist sonstige Arbeit und keine Pause."}, {"t": "sc", "q": "Relation 400 km, durchschnittlich 80 km/h. Wie lange fährt der Fahrer bis zum Treffpunkt?", "o": ["2,5 Stunden", "5 Stunden", "2 Stunden", "3,5 Stunden"], "a": [0], "why": "400 : 2 = 200 km; 200 : 80 = 2,5 Stunden."}];
+const PASS = Math.ceil(Q.length * 0.75);
+const TYPES = { sc: 'Eine Antwort ist richtig. · Одна правильна відповідь.', mc: 'Mehrere Antworten sind richtig. · Кілька правильних відповідей.', tf: 'Richtig oder falsch? · Правильно чи неправильно?' };
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let order = [];
+function render() {
+  const f = document.getElementById('test'); f.innerHTML = '';
+  order = shuffle(Q.map((_, i) => i));
+  order.forEach((qi, n) => {
+    const q = Q[qi];
+    const opts = q.t === 'tf' ? ['richtig', 'falsch'] : q.o;
+    const kind = q.t === 'mc' ? 'checkbox' : 'radio';
+    const d = document.createElement('div'); d.className = 'q'; d.dataset.qi = qi;
+    let h = '<div class="type">' + TYPES[q.t] + '</div><h2>' + (n + 1) + '. ' + esc(q.q) + '</h2>';
+    opts.forEach((o, oi) => { h += '<label data-oi="' + oi + '"><input type="' + kind + '" name="q' + qi + '" value="' + oi + '"><span>' + esc(o) + '</span></label>'; });
+    h += '<div class="why">' + esc(q.why) + '</div>';
+    d.innerHTML = h; f.append(d);
+  });
+}
+function submit() {
+  const blocks = [...document.querySelectorAll('.q')];
+  const open = blocks.filter(b => !b.querySelector('input:checked')).length;
+  const miss = document.getElementById('missing');
+  if (open && !miss.dataset.warned) { miss.textContent = open + ' Frage(n) noch offen. Nochmal klicken, um trotzdem abzugeben.'; miss.dataset.warned = '1'; return; }
+  miss.textContent = '';
+  let pts = 0;
+  blocks.forEach(b => {
+    const q = Q[+b.dataset.qi];
+    const sel = [...b.querySelectorAll('input:checked')].map(i => +i.value).sort().join(',');
+    const ok = sel === q.a.slice().sort().join(',');
+    if (ok) pts++;
+    b.classList.add(ok ? 'ok' : 'bad', 'done');
+    b.querySelectorAll('label').forEach(l => { if (q.a.includes(+l.dataset.oi)) l.classList.add('correct'); });
+    b.querySelectorAll('input').forEach(i => i.disabled = true);
+  });
+  const r = document.getElementById('result');
+  const pass = pts >= PASS;
+  r.className = pass ? 'pass' : 'fail';
+  r.innerHTML = '<b>' + pts + ' von ' + Q.length + ' Punkten.</b> ' + (pass ? 'Bestanden – sehr gut!' : 'Noch nicht bestanden. Lies den Lerntext noch einmal und versuche es wieder.') +
+    '<span lang="uk">' + pts + ' з ' + Q.length + ' балів. ' + (pass ? 'Тест складено – дуже добре!' : 'Тест ще не складено. Перечитай навчальний текст і спробуй ще раз.') + '</span>';
+  r.style.display = 'block';
+  document.getElementById('submit').style.display = 'none';
+  document.getElementById('again').style.display = 'inline-block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.getElementById('submit').onclick = submit;
+document.getElementById('again').onclick = () => {
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('submit').style.display = 'inline-block';
+  document.getElementById('again').style.display = 'none';
+  delete document.getElementById('missing').dataset.warned;
+  render(); window.scrollTo({ top: 0 });
+};
+render();
+</script>
+</body>
+</html>
