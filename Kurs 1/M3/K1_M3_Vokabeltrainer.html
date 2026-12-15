@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs 1 · Modul 3 – Vokabeltrainer</title>
+<style>
+  :root { --navy:#23272E; --orange:#B83A2B; --light:#F5F5F3; --ink:#23272E; --green:#2E7D4F; --red:#C0392B; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color:var(--ink); background:#fff; }
+  header { background:var(--navy); color:#fff; padding:18px 20px 14px; }
+  .kicker { font-size:14px; opacity:.85; letter-spacing:.02em; }
+  h1 { margin:4px 0 0; font-size:26px; }
+  .wrap { max-width:720px; margin:0 auto; padding:16px 16px 40px; }
+  .hint { background:var(--light); border-left:4px solid var(--navy); padding:10px 14px; border-radius:6px; font-size:15px; line-height:1.45; }
+  .hint [lang=uk] { display:block; color:#5B616B; margin-top:4px; }
+  .bar { display:grid; grid-template-columns:auto 1fr; gap:8px 12px; align-items:center; margin:16px 0 10px; }
+  .bar .lbl { font-weight:bold; font-size:15px; white-space:nowrap; }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; }
+  .opt { border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:18px; padding:6px 14px; font-size:15px; cursor:pointer; font-family:inherit; }
+  .opt.on { background:var(--orange); border-color:var(--orange); color:#fff; }
+  @media (max-width:560px) { .bar { grid-template-columns:1fr; } }
+  .stats { display:flex; gap:10px; flex-wrap:wrap; font-size:15px; margin:6px 0 14px; }
+  .pill { padding:4px 12px; border-radius:14px; background:var(--light); }
+  .pill.g { background:#E6F3EB; color:var(--green); } .pill.r { background:#F9E4E1; color:var(--red); }
+  .scene { perspective:1200px; height:260px; margin:6px 0 14px; cursor:pointer; }
+  .card { position:relative; width:100%; height:100%; transition:transform .45s; transform-style:preserve-3d; }
+  .card.flipped { transform:rotateY(180deg); }
+  .face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:14px;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px;
+          box-shadow:0 2px 10px rgba(31,58,95,.18); border:2px solid var(--navy); background:#fff; }
+  .face.back { transform:rotateY(180deg); background:var(--light); }
+  .big { font-size:32px; font-weight:bold; color:var(--navy); line-height:1.2; }
+  .small { font-size:16px; color:#5B616B; margin-top:10px; }
+  .tag { position:absolute; top:10px; left:14px; font-size:13px; color:#5B616B; }
+  .flipnote { position:absolute; bottom:10px; font-size:13px; color:#8A99A8; }
+  .say { margin-top:14px; border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:16px; padding:4px 12px; font-size:14px; cursor:pointer; font-family:inherit; }
+  .rate { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .rate button { border:none; border-radius:12px; padding:14px 10px; font-size:18px; color:#fff; cursor:pointer; font-family:inherit; line-height:1.25; }
+  .rate button small { display:block; font-size:13px; opacity:.9; }
+  .rate .no { background:var(--red); } .rate .yes { background:var(--green); }
+  .rate button:disabled { opacity:.35; cursor:default; }
+  .foot { margin-top:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:14px; color:#5B616B; }
+  .reset { border:1px solid #A0AEBB; background:#fff; border-radius:16px; padding:5px 12px; cursor:pointer; font-family:inherit; color:#5B616B; }
+  #voicemsg { display:none; margin-top:10px; font-size:14px; color:var(--red); }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="mglc-design-a">
+/* MGLC Design A (Dez. 2026) – Onboarding, alle Seiten */
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+button, select, input, textarea { font-family: inherit; }
+.brandbar { border-bottom:1px solid #E6E6E3; background:#fff; }
+.brandbar .inner { max-width:820px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.brandbar .logo { position:relative; width:30px; height:30px; flex:none; }
+.brandbar .logo i { position:absolute; display:block; }
+.brandbar .logo i:first-child { left:0; bottom:0; width:23px; height:23px; background:#B83A2B; border-radius:3px; }
+.brandbar .logo i:last-child { right:0; top:0; width:12px; height:12px; background:#5B616B; border-radius:2px; }
+.brandbar .name { display:flex; flex-direction:column; line-height:1.15; color:#23272E; }
+.brandbar .name b { font-size:16px; }
+.brandbar .name small { font-size:13px; color:#5B616B; }
+.kicker { color:#B83A2B !important; font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
+.merke, .merkbox { background:#F8E6E3; border:0; border-radius:12px; }
+.merke-lbl { background:#B83A2B; border-radius:999px; padding:2px 12px; }
+.check, #submit { border-radius:8px; min-height:44px; }
+#total { border-radius:16px; }
+header { background:#F5F5F3 !important; color:#23272E !important; border-bottom:1px solid #E6E6E3; }
+header h1 { color:#23272E !important; }
+header { padding-left:max(20px, calc((100% - 780px) / 2)) !important; padding-right:max(20px, calc((100% - 780px) / 2)) !important; }
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="inner"><span class="logo" aria-hidden="true"><i></i><i></i></span><span class="name"><b>Onboarding Spedition</b><small>Kurs 1 · Landverkehr</small></span></div></div>
+<header><div class="kicker">Kurs 1 · Modul 3 Lademeter und Auslastung</div><h1>Vokabeltrainer · Тренажер слів</h1></header>
+<div class="wrap">
+  <div class="hint">Klicke auf die Karte, um sie umzudrehen. Dann bewerte dich: <b>grün</b> = kann ich, <b>rot</b> = kann ich noch nicht. Rote Karten kommen oft wieder, grüne nur noch selten.
+    <span lang="uk">Натисни на картку, щоб перевернути її. Потім оціни себе: <b>зелений</b> – знаю, <b>червоний</b> – ще не знаю. Червоні картки повторюються часто, зелені – рідко.</span></div>
+
+  <div class="bar">
+    <span class="lbl">Vorderseite / Лицьова сторона:</span>
+    <div class="btns" id="dir">
+      <button class="opt on" data-d="de">Deutsch</button>
+      <button class="opt" data-d="uk">Українська</button>
+    </div>
+    <span class="lbl" id="modlbl">Module / Модулі:</span>
+    <div class="btns" id="mods"></div>
+  </div>
+
+  <div class="stats">
+    <span class="pill" id="sNew"></span><span class="pill r" id="sRed"></span><span class="pill g" id="sGreen"></span>
+  </div>
+
+  <div class="scene" id="scene" title="umdrehen / перевернути">
+    <div class="card" id="card">
+      <div class="face front" id="front"></div>
+      <div class="face back" id="back"></div>
+    </div>
+  </div>
+
+  <div class="rate">
+    <button class="no" id="no" disabled>👎 Kann ich noch nicht<small lang="uk">Ще не знаю</small></button>
+    <button class="yes" id="yes" disabled>👍 Kann ich<small lang="uk">Знаю</small></button>
+  </div>
+  <div id="voicemsg"></div>
+
+  <div class="foot">
+    <span id="count"></span>
+    <button class="reset" id="reset">Fortschritt zurücksetzen · Скинути прогрес</button>
+  </div>
+</div>
+<script>
+const CARDS = [{"id": "3:Auslastungsgrad", "m": "3", "de": "der Auslastungsgrad", "info": "der, -e", "uk": "ступінь завантаження", "say": "der Auslastungsgrad", "sayuk": "ступінь завантаження"}, {"id": "3:Europalette", "m": "3", "de": "die Europalette", "info": "die, -n · 1,20 × 0,80 m", "uk": "європіддон (європалета)", "say": "die Europalette", "sayuk": "європіддон"}, {"id": "3:Fahrtrichtung", "m": "3", "de": "die Fahrtrichtung", "info": "die, -en", "uk": "напрямок руху", "say": "die Fahrtrichtung", "sayuk": "напрямок руху"}, {"id": "3:Halbpalette", "m": "3", "de": "die Halbpalette", "info": "die, -n · 0,80 × 0,60 m", "uk": "напівпіддон", "say": "die Halbpalette", "sayuk": "напівпіддон"}, {"id": "3:Industriepalette", "m": "3", "de": "die Industriepalette", "info": "die, -n · 1,20 × 1,00 m", "uk": "промисловий піддон", "say": "die Industriepalette", "sayuk": "промисловий піддон"}, {"id": "3:Innenhöhe", "m": "3", "de": "die Innenhöhe", "info": "die, -n", "uk": "внутрішня висота", "say": "die Innenhöhe", "sayuk": "внутрішня висота"}, {"id": "3:Kiste", "m": "3", "de": "die Kiste", "info": "die, -n", "uk": "ящик", "say": "die Kiste", "sayuk": "ящик"}, {"id": "3:Speditionsauftrag", "m": "3", "de": "der Speditionsauftrag", "info": "der, -aufträge", "uk": "експедиторське доручення", "say": "der Speditionsauftrag", "sayuk": "експедиторське доручення"}, {"id": "3:Stapelfaktor", "m": "3", "de": "der Stapelfaktor", "info": "der, -en", "uk": "коефіцієнт штабелювання", "say": "der Stapelfaktor", "sayuk": "коефіцієнт штабелювання"}, {"id": "3:Stellplatz", "m": "3", "de": "der Stellplatz", "info": "der, -plätze", "uk": "палетомісце", "say": "der Stellplatz", "sayuk": "палетомісце"}, {"id": "3:Überstand", "m": "3", "de": "der Überstand", "info": "der, -stände", "uk": "виступ вантажу (звис)", "say": "der Überstand", "sayuk": "виступ вантажу"}];
+const MODS = {"3": "Modul 3 · Lademeter und Auslastung"};
+const KEY = 'k1-vokabeltrainer-v1';
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { st = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+let dir = 'de', active = new Set(Object.keys(MODS)), cur = null, last = [];
+
+// Module chips
+const modBox = document.getElementById('mods');
+if (Object.keys(MODS).length < 2) { modBox.style.display = 'none'; document.getElementById('modlbl').style.display = 'none'; }
+for (const [m, name] of Object.entries(MODS)) {
+  const b = document.createElement('button'); b.className = 'opt on'; b.textContent = name; b.dataset.m = m;
+  b.onclick = () => {
+    if (active.has(m) && active.size === 1) return;
+    active.has(m) ? active.delete(m) : active.add(m); b.classList.toggle('on'); next();
+  };
+  modBox.appendChild(b);
+}
+document.getElementById('dir').onclick = e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  dir = b.dataset.d; document.querySelectorAll('#dir .opt').forEach(x => x.classList.toggle('on', x === b)); show(cur);
+};
+
+function pool() { return CARDS.filter(c => active.has(c.m)); }
+function weight(c) { const s = st[c.id]; return s === 'r' ? 6 : (s === 'g' ? 1 : 4); }
+function pick() {
+  const p = pool(); if (!p.length) return null;
+  let cand = p.filter(c => !last.includes(c.id)); if (!cand.length) cand = p;
+  let sum = cand.reduce((a, c) => a + weight(c), 0), r = Math.random() * sum;
+  for (const c of cand) { r -= weight(c); if (r <= 0) return c; }
+  return cand[cand.length - 1];
+}
+function esc(t) { return t.replace(/[&<>"]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s])); }
+function deFace(c) { return '<span class="tag">Deutsch</span><div class="big">' + esc(c.de) + '</div><div class="small">' + esc(c.info) + '</div>' +
+  '<button class="say" data-say="' + esc(c.say) + '" data-lang="de">DE ▶</button>'; }
+function ukFace(c) { return '<span class="tag">Українська</span><div class="big" lang="uk" style="font-size:28px">' + esc(c.uk) + '</div>' +
+  '<button class="say" data-say="' + esc(c.sayuk) + '" data-lang="uk">UA ▶</button>'; }
+function show(c) {
+  if (!c) return;
+  const card = document.getElementById('card');
+  card.classList.remove('flipped');
+  const f = dir === 'de' ? deFace(c) : ukFace(c), b = dir === 'de' ? ukFace(c) : deFace(c);
+  document.getElementById('front').innerHTML = f + '<span class="flipnote">klicken zum Umdrehen · натисни, щоб перевернути</span>';
+  document.getElementById('back').innerHTML = b;
+  document.getElementById('yes').disabled = document.getElementById('no').disabled = true;
+}
+function stats() {
+  const p = pool(); let n = 0, r = 0, g = 0;
+  p.forEach(c => { const s = st[c.id]; s === 'g' ? g++ : s === 'r' ? r++ : n++; });
+  document.getElementById('sNew').textContent = 'neu / нові: ' + n;
+  document.getElementById('sRed').textContent = '👎 ' + r;
+  document.getElementById('sGreen').textContent = '👍 ' + g;
+  document.getElementById('count').textContent = p.length + ' Karten · карток';
+}
+function next() { cur = pick(); if (cur) { last.push(cur.id); if (last.length > 3) last.shift(); } show(cur); stats(); }
+document.getElementById('scene').onclick = e => {
+  if (e.target.closest('.say')) return;
+  document.getElementById('card').classList.toggle('flipped');
+  document.getElementById('yes').disabled = document.getElementById('no').disabled = false;
+};
+document.getElementById('yes').onclick = () => { st[cur.id] = 'g'; save(); next(); };
+document.getElementById('no').onclick = () => { st[cur.id] = 'r'; save(); next(); };
+document.getElementById('reset').onclick = () => { pool().forEach(c => delete st[c.id]); save(); next(); };
+
+// Sprachausgabe
+let voices = [];
+function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function say(text, lang) {
+  const msg = document.getElementById('voicemsg');
+  if (!window.speechSynthesis) { msg.textContent = 'Dieser Browser unterstützt keine Sprachausgabe. / Цей браузер не підтримує озвучення.'; msg.style.display = 'block'; return; }
+  const code = lang === 'uk' ? 'uk' : 'de';
+  const v = voices.find(x => x.lang && x.lang.toLowerCase().startsWith(code));
+  if (!v && code === 'uk') { msg.textContent = 'Auf diesem Gerät ist keine ukrainische Stimme installiert. / На цьому пристрої не встановлено українського голосу.'; msg.style.display = 'block'; return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = code === 'uk' ? 'uk-UA' : 'de-DE'; if (v) u.voice = v; u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); say(b.dataset.say, b.dataset.lang); } });
+next();
+</script>
+</body>
+</html>
