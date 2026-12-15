@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs 1 – Vokabeltrainer alle Module</title>
+<style>
+  :root { --navy:#23272E; --orange:#B83A2B; --light:#F5F5F3; --ink:#23272E; --green:#2E7D4F; --red:#C0392B; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color:var(--ink); background:#fff; }
+  header { background:var(--navy); color:#fff; padding:18px 20px 14px; }
+  .kicker { font-size:14px; opacity:.85; letter-spacing:.02em; }
+  h1 { margin:4px 0 0; font-size:26px; }
+  .wrap { max-width:720px; margin:0 auto; padding:16px 16px 40px; }
+  .hint { background:var(--light); border-left:4px solid var(--navy); padding:10px 14px; border-radius:6px; font-size:15px; line-height:1.45; }
+  .hint [lang=uk] { display:block; color:#5B616B; margin-top:4px; }
+  .bar { display:grid; grid-template-columns:auto 1fr; gap:8px 12px; align-items:center; margin:16px 0 10px; }
+  .bar .lbl { font-weight:bold; font-size:15px; white-space:nowrap; }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; }
+  .opt { border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:18px; padding:6px 14px; font-size:15px; cursor:pointer; font-family:inherit; }
+  .opt.on { background:var(--orange); border-color:var(--orange); color:#fff; }
+  @media (max-width:560px) { .bar { grid-template-columns:1fr; } }
+  .stats { display:flex; gap:10px; flex-wrap:wrap; font-size:15px; margin:6px 0 14px; }
+  .pill { padding:4px 12px; border-radius:14px; background:var(--light); }
+  .pill.g { background:#E6F3EB; color:var(--green); } .pill.r { background:#F9E4E1; color:var(--red); }
+  .scene { perspective:1200px; height:260px; margin:6px 0 14px; cursor:pointer; }
+  .card { position:relative; width:100%; height:100%; transition:transform .45s; transform-style:preserve-3d; }
+  .card.flipped { transform:rotateY(180deg); }
+  .face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:14px;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px;
+          box-shadow:0 2px 10px rgba(31,58,95,.18); border:2px solid var(--navy); background:#fff; }
+  .face.back { transform:rotateY(180deg); background:var(--light); }
+  .big { font-size:32px; font-weight:bold; color:var(--navy); line-height:1.2; }
+  .small { font-size:16px; color:#5B616B; margin-top:10px; }
+  .tag { position:absolute; top:10px; left:14px; font-size:13px; color:#5B616B; }
+  .flipnote { position:absolute; bottom:10px; font-size:13px; color:#8A99A8; }
+  .say { margin-top:14px; border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:16px; padding:4px 12px; font-size:14px; cursor:pointer; font-family:inherit; }
+  .rate { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .rate button { border:none; border-radius:12px; padding:14px 10px; font-size:18px; color:#fff; cursor:pointer; font-family:inherit; line-height:1.25; }
+  .rate button small { display:block; font-size:13px; opacity:.9; }
+  .rate .no { background:var(--red); } .rate .yes { background:var(--green); }
+  .rate button:disabled { opacity:.35; cursor:default; }
+  .foot { margin-top:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:14px; color:#5B616B; }
+  .reset { border:1px solid #A0AEBB; background:#fff; border-radius:16px; padding:5px 12px; cursor:pointer; font-family:inherit; color:#5B616B; }
+  #voicemsg { display:none; margin-top:10px; font-size:14px; color:var(--red); }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="mglc-design-a">
+/* MGLC Design A (Dez. 2026) – Onboarding, alle Seiten */
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+button, select, input, textarea { font-family: inherit; }
+.brandbar { border-bottom:1px solid #E6E6E3; background:#fff; }
+.brandbar .inner { max-width:820px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.brandbar .logo { position:relative; width:30px; height:30px; flex:none; }
+.brandbar .logo i { position:absolute; display:block; }
+.brandbar .logo i:first-child { left:0; bottom:0; width:23px; height:23px; background:#B83A2B; border-radius:3px; }
+.brandbar .logo i:last-child { right:0; top:0; width:12px; height:12px; background:#5B616B; border-radius:2px; }
+.brandbar .name { display:flex; flex-direction:column; line-height:1.15; color:#23272E; }
+.brandbar .name b { font-size:16px; }
+.brandbar .name small { font-size:13px; color:#5B616B; }
+.kicker { color:#B83A2B !important; font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
+.merke, .merkbox { background:#F8E6E3; border:0; border-radius:12px; }
+.merke-lbl { background:#B83A2B; border-radius:999px; padding:2px 12px; }
+.check, #submit { border-radius:8px; min-height:44px; }
+#total { border-radius:16px; }
+header { background:#F5F5F3 !important; color:#23272E !important; border-bottom:1px solid #E6E6E3; }
+header h1 { color:#23272E !important; }
+header { padding-left:max(20px, calc((100% - 780px) / 2)) !important; padding-right:max(20px, calc((100% - 780px) / 2)) !important; }
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="inner"><span class="logo" aria-hidden="true"><i></i><i></i></span><span class="name"><b>Onboarding Spedition</b><small>Kurs 1 · Landverkehr</small></span></div></div>
+<header><div class="kicker">Kurs 1 · Road transport · alle Module</div><h1>Vokabeltrainer · Тренажер слів</h1></header>
+<div class="wrap">
+  <div class="hint">Klicke auf die Karte, um sie umzudrehen. Dann bewerte dich: <b>grün</b> = kann ich, <b>rot</b> = kann ich noch nicht. Rote Karten kommen oft wieder, grüne nur noch selten.
+    <span lang="uk">Натисни на картку, щоб перевернути її. Потім оціни себе: <b>зелений</b> – знаю, <b>червоний</b> – ще не знаю. Червоні картки повторюються часто, зелені – рідко.</span></div>
+
+  <div class="bar">
+    <span class="lbl">Vorderseite / Лицьова сторона:</span>
+    <div class="btns" id="dir">
+      <button class="opt on" data-d="de">Deutsch</button>
+      <button class="opt" data-d="uk">Українська</button>
+    </div>
+    <span class="lbl" id="modlbl">Module / Модулі:</span>
+    <div class="btns" id="mods"></div>
+  </div>
+
+  <div class="stats">
+    <span class="pill" id="sNew"></span><span class="pill r" id="sRed"></span><span class="pill g" id="sGreen"></span>
+  </div>
+
+  <div class="scene" id="scene" title="umdrehen / перевернути">
+    <div class="card" id="card">
+      <div class="face front" id="front"></div>
+      <div class="face back" id="back"></div>
+    </div>
+  </div>
+
+  <div class="rate">
+    <button class="no" id="no" disabled>👎 Kann ich noch nicht<small lang="uk">Ще не знаю</small></button>
+    <button class="yes" id="yes" disabled>👍 Kann ich<small lang="uk">Знаю</small></button>
+  </div>
+  <div id="voicemsg"></div>
+
+  <div class="foot">
+    <span id="count"></span>
+    <button class="reset" id="reset">Fortschritt zurücksetzen · Скинути прогрес</button>
+  </div>
+</div>
+<script>
+const CARDS = [{"id": "1:Achse", "m": "1", "de": "die Achse", "info": "die, -n", "uk": "вісь (мн. осі)", "say": "die Achse", "sayuk": "вісь"}, {"id": "1:Anhänger", "m": "1", "de": "der Anhänger", "info": "der, -", "uk": "причіп", "say": "der Anhänger", "sayuk": "причіп"}, {"id": "1:Auslieferungstour", "m": "1", "de": "die Auslieferungstour", "info": "die, -en", "uk": "маршрут доставки", "say": "die Auslieferungstour", "sayuk": "маршрут доставки"}, {"id": "1:Dreiachser", "m": "1", "de": "der Dreiachser", "info": "der, - · Einzelfahrzeug, 25 t", "uk": "тривісна вантажівка", "say": "der Dreiachser", "sayuk": "тривісна вантажівка"}, {"id": "1:Empfangsspediteur", "m": "1", "de": "der Empfangsspediteur", "info": "der, -e", "uk": "експедитор-одержувач", "say": "der Empfangsspediteur", "sayuk": "експедитор-одержувач"}, {"id": "1:Entladestelle", "m": "1", "de": "die Entladestelle", "info": "die, -n", "uk": "місце розвантаження", "say": "die Entladestelle", "sayuk": "місце розвантаження"}, {"id": "1:EuroCombi", "m": "1", "de": "der EuroCombi", "info": "der, -s · = Lang-Lkw", "uk": "подовжений автопоїзд (EuroCombi)", "say": "der EuroCombi", "sayuk": "подовжений автопоїзд"}, {"id": "1:Frachtbrief", "m": "1", "de": "der Frachtbrief", "info": "der, -e", "uk": "товарно-транспортна накладна", "say": "der Frachtbrief", "sayuk": "товарно-транспортна накладна"}, {"id": "1:Frachtenbörse", "m": "1", "de": "die Frachtenbörse", "info": "die, -n", "uk": "біржа вантажів", "say": "die Frachtenbörse", "sayuk": "біржа вантажів"}, {"id": "1:Gliederzug", "m": "1", "de": "der Gliederzug", "info": "der, -züge · = Hängerzug", "uk": "автопоїзд із причепом", "say": "der Gliederzug", "sayuk": "автопоїзд із причепом"}, {"id": "1:Hängerzug", "m": "1", "de": "der Hängerzug", "info": "der, -züge · = Gliederzug", "uk": "автопоїзд із причепом", "say": "der Hängerzug", "sayuk": "автопоїзд із причепом"}, {"id": "1:Hauptlauf", "m": "1", "de": "der Hauptlauf", "info": "der, -läufe", "uk": "магістральне перевезення", "say": "der Hauptlauf", "sayuk": "магістральне перевезення"}, {"id": "1:kombinierter Verkehr", "m": "1", "de": "der kombinierte Verkehr", "info": "der (nur Singular)", "uk": "комбіновані перевезення", "say": "der kombinierte Verkehr", "sayuk": "комбіновані перевезення"}, {"id": "1:Komplettladung", "m": "1", "de": "die Komplettladung", "info": "die, -en", "uk": "повне завантаження (FTL)", "say": "die Komplettladung", "sayuk": "повне завантаження"}, {"id": "1:Ladelänge", "m": "1", "de": "die Ladelänge", "info": "die, -n", "uk": "довжина вантажного відсіку", "say": "die Ladelänge", "sayuk": "довжина вантажного відсіку"}, {"id": "1:Lademeter", "m": "1", "de": "der Lademeter", "info": "der, -", "uk": "вантажний метр", "say": "der Lademeter", "sayuk": "вантажний метр"}, {"id": "1:Laderaum", "m": "1", "de": "der Laderaum", "info": "der, -räume", "uk": "вантажний простір", "say": "der Laderaum", "sayuk": "вантажний простір"}, {"id": "1:Ladestelle", "m": "1", "de": "die Ladestelle", "info": "die, -n", "uk": "місце завантаження", "say": "die Ladestelle", "sayuk": "місце завантаження"}, {"id": "1:Lang-Lkw", "m": "1", "de": "der Lang-Lkw", "info": "der, -s · = EuroCombi", "uk": "подовжений автопоїзд", "say": "der Lang-Lkw", "sayuk": "подовжений автопоїзд"}, {"id": "1:Lieferschein", "m": "1", "de": "der Lieferschein", "info": "der, -e", "uk": "накладна на поставку", "say": "der Lieferschein", "sayuk": "накладна на поставку"}, {"id": "1:Lkw-Disponent", "m": "1", "de": "der Lkw-Disponent", "info": "der, -en", "uk": "диспетчер вантажних автоперевезень", "say": "der Lkw-Disponent", "sayuk": "диспетчер вантажних автоперевезень"}, {"id": "1:Lkw-Sammelgut", "m": "1", "de": "das Lkw-Sammelgut", "info": "das (nur Singular) · = Systemverkehr", "uk": "збірні вантажі (автоперевезення)", "say": "das Lkw-Sammelgut", "sayuk": "збірні вантажі"}, {"id": "1:Multistop", "m": "1", "de": "der Multistop", "info": "der, -s · = Teilladung", "uk": "перевезення з кількома точками завантаження та розвантаження", "say": "der Multistop", "sayuk": "перевезення з кількома точками завантаження та розвантаження"}, {"id": "1:Nachlauf", "m": "1", "de": "der Nachlauf", "info": "der, -läufe", "uk": "кінцеве перевезення (доставка одержувачу)", "say": "der Nachlauf", "sayuk": "кінцеве перевезення"}, {"id": "1:Nahverkehrstour", "m": "1", "de": "die Nahverkehrstour", "info": "die, -en", "uk": "маршрут місцевих перевезень", "say": "die Nahverkehrstour", "sayuk": "маршрут місцевих перевезень"}, {"id": "1:Palette", "m": "1", "de": "die Palette", "info": "die, -n", "uk": "піддон (палета)", "say": "die Palette", "sayuk": "піддон"}, {"id": "1:Papiere", "m": "1", "de": "die Papiere", "info": "die (nur Plural)", "uk": "супровідні документи", "say": "die Papiere", "sayuk": "супровідні документи"}, {"id": "1:Relation", "m": "1", "de": "die Relation", "info": "die, -en", "uk": "напрямок перевезення", "say": "die Relation", "sayuk": "напрямок перевезення"}, {"id": "1:Sammelladung", "m": "1", "de": "die Sammelladung", "info": "die, -en", "uk": "збірна партія вантажу", "say": "die Sammelladung", "sayuk": "збірна партія вантажу"}, {"id": "1:Sattelauflieger", "m": "1", "de": "der Sattelauflieger", "info": "der, -", "uk": "напівпричіп", "say": "der Sattelauflieger", "sayuk": "напівпричіп"}, {"id": "1:Sattelzug", "m": "1", "de": "der Sattelzug", "info": "der, -züge", "uk": "сідельний автопоїзд", "say": "der Sattelzug", "sayuk": "сідельний автопоїзд"}, {"id": "1:Sattelzugmaschine", "m": "1", "de": "die Sattelzugmaschine", "info": "die, -n", "uk": "сідельний тягач", "say": "die Sattelzugmaschine", "sayuk": "сідельний тягач"}, {"id": "1:Stützbein", "m": "1", "de": "das Stützbein", "info": "das, -e", "uk": "опорна нога", "say": "das Stützbein", "sayuk": "опорна нога"}, {"id": "1:Systemverkehr", "m": "1", "de": "der Systemverkehr", "info": "der (nur Singular) · = Lkw-Sammelgut", "uk": "системні перевезення збірних вантажів", "say": "der Systemverkehr", "sayuk": "системні перевезення збірних вантажів"}, {"id": "1:Teilladung", "m": "1", "de": "die Teilladung", "info": "die, -en", "uk": "часткове завантаження (LTL)", "say": "die Teilladung", "sayuk": "часткове завантаження"}, {"id": "1:Teilpartie", "m": "1", "de": "die Teilpartie", "info": "die, -n · = Teilladung", "uk": "часткове завантаження", "say": "die Teilpartie", "sayuk": "часткове завантаження"}, {"id": "1:Tor", "m": "1", "de": "das Tor", "info": "das, -e", "uk": "ворота складу (рампа)", "say": "das Tor", "sayuk": "ворота складу"}, {"id": "1:Transportauftrag", "m": "1", "de": "der Transportauftrag", "info": "der, -aufträge", "uk": "замовлення на перевезення", "say": "der Transportauftrag", "sayuk": "замовлення на перевезення"}, {"id": "1:Transporter", "m": "1", "de": "der Transporter", "info": "der, - · bis 3,5 t", "uk": "легкий вантажний фургон", "say": "der Transporter", "sayuk": "легкий вантажний фургон"}, {"id": "1:Umschlaglager", "m": "1", "de": "das Umschlaglager", "info": "das, -", "uk": "перевантажувальний склад", "say": "das Umschlaglager", "sayuk": "перевантажувальний склад"}, {"id": "1:Verlader", "m": "1", "de": "der Verlader", "info": "der, -", "uk": "вантажовідправник", "say": "der Verlader", "sayuk": "вантажовідправник"}, {"id": "1:Versandspediteur", "m": "1", "de": "der Versandspediteur", "info": "der, -e", "uk": "експедитор-відправник", "say": "der Versandspediteur", "sayuk": "експедитор-відправник"}, {"id": "1:Verteiler-Lkw", "m": "1", "de": "der Verteiler-Lkw", "info": "der, -s · Stadt-Lkw", "uk": "розвізна вантажівка", "say": "der Verteiler-Lkw", "sayuk": "розвізна вантажівка"}, {"id": "1:Vorlauf", "m": "1", "de": "der Vorlauf", "info": "der, -läufe · im Lkw-Verkehr: Abholung beim Versender bis zum Umschlaglager (anders als Kurs 0: Vorlauf zum Seehafen)", "uk": "початкове перевезення (забір вантажу)", "say": "der Vorlauf", "sayuk": "початкове перевезення"}, {"id": "1:Wechselbrücke", "m": "1", "de": "die Wechselbrücke", "info": "die, -n", "uk": "знімний кузов", "say": "die Wechselbrücke", "sayuk": "знімний кузов"}, {"id": "1:Zeitfenster", "m": "1", "de": "das Zeitfenster", "info": "das, -", "uk": "часове вікно (тайм-слот)", "say": "das Zeitfenster", "sayuk": "часове вікно"}, {"id": "1:zulässiges Gesamtgewicht", "m": "1", "de": "das zulässige Gesamtgewicht", "info": "das (nur Singular)", "uk": "дозволена максимальна маса", "say": "das zulässige Gesamtgewicht", "sayuk": "дозволена максимальна маса"}, {"id": "1:Zweiachser", "m": "1", "de": "der Zweiachser", "info": "der, - · Einzelfahrzeug, 18 t", "uk": "двовісна вантажівка", "say": "der Zweiachser", "sayuk": "двовісна вантажівка"}, {"id": "2:Aufbau", "m": "2", "de": "der Aufbau", "info": "der, -ten", "uk": "кузов (надбудова)", "say": "der Aufbau", "sayuk": "кузов"}, {"id": "2:Begegnungsverkehr", "m": "2", "de": "der Begegnungsverkehr", "info": "der (nur Singular)", "uk": "зустрічні перевезення з обміном знімними кузовами", "say": "der Begegnungsverkehr", "sayuk": "зустрічні перевезення з обміном знімними кузовами"}, {"id": "2:Fernverkehr", "m": "2", "de": "der Fernverkehr", "info": "der (nur Singular)", "uk": "далекі (міжміські) перевезення", "say": "der Fernverkehr", "sayuk": "далекі перевезення"}, {"id": "2:Kofferauflieger", "m": "2", "de": "der Kofferauflieger", "info": "der, -", "uk": "напівпричіп із суцільнометалевим фургоном", "say": "der Kofferauflieger", "sayuk": "напівпричіп із суцільнометалевим фургоном"}, {"id": "2:Kran", "m": "2", "de": "der Kran", "info": "der, Kräne", "uk": "кран", "say": "der Kran", "sayuk": "кран"}, {"id": "2:Kühlaggregat", "m": "2", "de": "das Kühlaggregat", "info": "das, -e", "uk": "холодильна установка", "say": "das Kühlaggregat", "sayuk": "холодильна установка"}, {"id": "2:Kühlauflieger", "m": "2", "de": "der Kühlauflieger", "info": "der, -", "uk": "напівпричіп-рефрижератор", "say": "der Kühlauflieger", "sayuk": "напівпричіп-рефрижератор"}, {"id": "2:Ladefläche", "m": "2", "de": "die Ladefläche", "info": "die, -n", "uk": "вантажна платформа", "say": "die Ladefläche", "sayuk": "вантажна платформа"}, {"id": "2:Leergewicht", "m": "2", "de": "das Leergewicht", "info": "das (nur Singular)", "uk": "власна маса (маса без вантажу)", "say": "das Leergewicht", "sayuk": "власна маса"}, {"id": "2:Megatrailer", "m": "2", "de": "der Megatrailer", "info": "der, -", "uk": "мегатрейлер (напівпричіп збільшеного об’єму)", "say": "der Megatrailer", "sayuk": "мегатрейлер"}, {"id": "2:Motorwagen", "m": "2", "de": "der Motorwagen", "info": "der, - · = Solo-Lkw", "uk": "одиночна вантажівка (без причепа)", "say": "der Motorwagen", "sayuk": "одиночна вантажівка"}, {"id": "2:Nutzlast", "m": "2", "de": "die Nutzlast", "info": "die, -en · englisch Payload", "uk": "вантажопідйомність", "say": "die Nutzlast", "sayuk": "вантажопідйомність"}, {"id": "2:Payload", "m": "2", "de": "die Payload", "info": "die (nur Singular) · = Nutzlast", "uk": "вантажопідйомність", "say": "die Payload", "sayuk": "вантажопідйомність"}, {"id": "2:Plane", "m": "2", "de": "die Plane", "info": "die, -n", "uk": "тент", "say": "die Plane", "sayuk": "тент"}, {"id": "2:Planenauflieger", "m": "2", "de": "der Planenauflieger", "info": "der, -", "uk": "тентований напівпричіп", "say": "der Planenauflieger", "sayuk": "тентований напівпричіп"}, {"id": "2:Solo-Lkw", "m": "2", "de": "der Solo-Lkw", "info": "der, -s · = Motorwagen", "uk": "одиночна вантажівка", "say": "der Solo-Lkw", "sayuk": "одиночна вантажівка"}, {"id": "2:Spriegel", "m": "2", "de": "der Spriegel", "info": "der, -", "uk": "дуга каркаса тенту", "say": "der Spriegel", "sayuk": "дуга каркаса тенту"}, {"id": "2:temperaturgeführte Güter", "m": "2", "de": "die temperaturgeführten Güter", "info": "die (nur Plural)", "uk": "вантажі з температурним режимом", "say": "die temperaturgeführten Güter", "sayuk": "вантажі з температурним режимом"}, {"id": "2:Tieflader", "m": "2", "de": "der Tieflader", "info": "der, -", "uk": "низькорамний напівпричіп (трал)", "say": "der Tieflader", "sayuk": "низькорамний напівпричіп"}, {"id": "2:Verteilerverkehr", "m": "2", "de": "der Verteilerverkehr", "info": "der (nur Singular)", "uk": "розвізні перевезення", "say": "der Verteilerverkehr", "sayuk": "розвізні перевезення"}, {"id": "3:Auslastungsgrad", "m": "3", "de": "der Auslastungsgrad", "info": "der, -e", "uk": "ступінь завантаження", "say": "der Auslastungsgrad", "sayuk": "ступінь завантаження"}, {"id": "3:Europalette", "m": "3", "de": "die Europalette", "info": "die, -n · 1,20 × 0,80 m", "uk": "європіддон (європалета)", "say": "die Europalette", "sayuk": "європіддон"}, {"id": "3:Fahrtrichtung", "m": "3", "de": "die Fahrtrichtung", "info": "die, -en", "uk": "напрямок руху", "say": "die Fahrtrichtung", "sayuk": "напрямок руху"}, {"id": "3:Halbpalette", "m": "3", "de": "die Halbpalette", "info": "die, -n · 0,80 × 0,60 m", "uk": "напівпіддон", "say": "die Halbpalette", "sayuk": "напівпіддон"}, {"id": "3:Industriepalette", "m": "3", "de": "die Industriepalette", "info": "die, -n · 1,20 × 1,00 m", "uk": "промисловий піддон", "say": "die Industriepalette", "sayuk": "промисловий піддон"}, {"id": "3:Innenhöhe", "m": "3", "de": "die Innenhöhe", "info": "die, -n", "uk": "внутрішня висота", "say": "die Innenhöhe", "sayuk": "внутрішня висота"}, {"id": "3:Kiste", "m": "3", "de": "die Kiste", "info": "die, -n", "uk": "ящик", "say": "die Kiste", "sayuk": "ящик"}, {"id": "3:Speditionsauftrag", "m": "3", "de": "der Speditionsauftrag", "info": "der, -aufträge", "uk": "експедиторське доручення", "say": "der Speditionsauftrag", "sayuk": "експедиторське доручення"}, {"id": "3:Stapelfaktor", "m": "3", "de": "der Stapelfaktor", "info": "der, -en", "uk": "коефіцієнт штабелювання", "say": "der Stapelfaktor", "sayuk": "коефіцієнт штабелювання"}, {"id": "3:Stellplatz", "m": "3", "de": "der Stellplatz", "info": "der, -plätze", "uk": "палетомісце", "say": "der Stellplatz", "sayuk": "палетомісце"}, {"id": "3:Überstand", "m": "3", "de": "der Überstand", "info": "der, -stände", "uk": "виступ вантажу (звис)", "say": "der Überstand", "sayuk": "виступ вантажу"}, {"id": "4:Abfahrt", "m": "4", "de": "die Abfahrt", "info": "die, -en", "uk": "відправлення (виїзд)", "say": "die Abfahrt", "sayuk": "відправлення"}, {"id": "4:Ankunftszeit", "m": "4", "de": "die Ankunftszeit", "info": "die, -en", "uk": "час прибуття", "say": "die Ankunftszeit", "sayuk": "час прибуття"}, {"id": "4:Autobahn", "m": "4", "de": "die Autobahn", "info": "die, -en", "uk": "автомагістраль (автобан)", "say": "die Autobahn", "sayuk": "автомагістраль"}, {"id": "4:Bundesstraße", "m": "4", "de": "die Bundesstraße", "info": "die, -n", "uk": "федеральна дорога", "say": "die Bundesstraße", "sayuk": "федеральна дорога"}, {"id": "4:CO2-Emissionsklasse", "m": "4", "de": "die CO2-Emissionsklasse", "info": "die, -n", "uk": "клас викидів CO2", "say": "die CO2-Emissionsklasse", "sayuk": "клас викидів CO2"}, {"id": "4:Durchschnittsgeschwindigkeit", "m": "4", "de": "die Durchschnittsgeschwindigkeit", "info": "die, -en", "uk": "середня швидкість", "say": "die Durchschnittsgeschwindigkeit", "sayuk": "середня швидкість"}, {"id": "4:EU-Sozialvorschriften", "m": "4", "de": "die EU-Sozialvorschriften", "info": "die, nur Plural", "uk": "соціальні норми ЄС для водіїв", "say": "die EU-Sozialvorschriften", "sayuk": "соціальні норми ЄС для водіїв"}, {"id": "4:Fahrerkarte", "m": "4", "de": "die Fahrerkarte", "info": "die, -n", "uk": "картка водія", "say": "die Fahrerkarte", "sayuk": "картка водія"}, {"id": "4:Fahrtenschreiber", "m": "4", "de": "der Fahrtenschreiber", "info": "der, - · auch Tachograph", "uk": "тахограф", "say": "der Fahrtenschreiber", "sayuk": "тахограф"}, {"id": "4:Fahrtzeit", "m": "4", "de": "die Fahrtzeit", "info": "die, -en", "uk": "час у дорозі", "say": "die Fahrtzeit", "sayuk": "час у дорозі"}, {"id": "4:Lenkzeit", "m": "4", "de": "die Lenkzeit", "info": "die, -en", "uk": "час керування", "say": "die Lenkzeit", "sayuk": "час керування"}, {"id": "4:Lenkzeitunterbrechung", "m": "4", "de": "die Lenkzeitunterbrechung", "info": "die, -en · 45 Minuten", "uk": "перерва в керуванні", "say": "die Lenkzeitunterbrechung", "sayuk": "перерва в керуванні"}, {"id": "4:Maut", "m": "4", "de": "die Maut", "info": "die, -en", "uk": "плата за проїзд (дорожній збір)", "say": "die Maut", "sayuk": "плата за проїзд"}, {"id": "4:mautpflichtig", "m": "4", "de": "mautpflichtig", "info": "Adjektiv", "uk": "з обов’язковою оплатою проїзду", "say": "mautpflichtig", "sayuk": "з обов’язковою оплатою проїзду"}, {"id": "4:Mautsatz", "m": "4", "de": "der Mautsatz", "info": "der, -sätze", "uk": "ставка плати за проїзд", "say": "der Mautsatz", "sayuk": "ставка плати за проїзд"}, {"id": "4:Ruhezeit", "m": "4", "de": "die Ruhezeit", "info": "die, -en · täglich 11 h, wöchentlich 45 h", "uk": "час відпочинку", "say": "die Ruhezeit", "sayuk": "час відпочинку"}, {"id": "4:Schadstoffklasse", "m": "4", "de": "die Schadstoffklasse", "info": "die, -n", "uk": "екологічний клас (клас викидів)", "say": "die Schadstoffklasse", "sayuk": "екологічний клас"}, {"id": "4:sonstige Arbeit", "m": "4", "de": "die sonstige Arbeit", "info": "die, ohne Plural", "uk": "інша робота (не керування)", "say": "die sonstige Arbeit", "sayuk": "інша робота"}, {"id": "4:technisch zulässige Gesamtmasse", "m": "4", "de": "die technisch zulässige Gesamtmasse", "info": "die, ohne Plural · vgl. zulässiges Gesamtgewicht", "uk": "технічно допустима повна маса", "say": "die technisch zulässige Gesamtmasse", "sayuk": "технічно допустима повна маса"}, {"id": "5:Abrechnung", "m": "5", "de": "die Abrechnung", "info": "die, -en", "uk": "розрахунок (взаєморозрахунки)", "say": "die Abrechnung", "sayuk": "розрахунок"}, {"id": "5:Avis", "m": "5", "de": "das Avis", "info": "das, -e", "uk": "повідомлення про доставку (авізо)", "say": "das Avis", "sayuk": "повідомлення про доставку"}, {"id": "5:Bordero", "m": "5", "de": "das Bordero", "info": "das, -s", "uk": "бордеро (перелік відправлень)", "say": "das Bordero", "sayuk": "бордеро"}, {"id": "5:Frankatur", "m": "5", "de": "die Frankatur", "info": "die, -en", "uk": "умови оплати перевезення (франкатура)", "say": "die Frankatur", "sayuk": "умови оплати перевезення"}, {"id": "5:frei Haus", "m": "5", "de": "frei Haus", "info": "Ausdruck · Frankatur · vgl. Frei-Haus-Klausel (Kurs 0)", "uk": "усі витрати до одержувача сплачує відправник", "say": "frei Haus", "sayuk": "усі витрати до одержувача сплачує відправник"}, {"id": "5:Ladeliste", "m": "5", "de": "die Ladeliste", "info": "die, -n · auch Verladeliste", "uk": "вантажний список (план завантаження)", "say": "die Ladeliste", "sayuk": "вантажний список"}, {"id": "5:Laufzeit", "m": "5", "de": "die Laufzeit", "info": "die, -en", "uk": "термін доставки", "say": "die Laufzeit", "sayuk": "термін доставки"}, {"id": "5:Nachnahme", "m": "5", "de": "die Nachnahme", "info": "die, -n", "uk": "накладений платіж", "say": "die Nachnahme", "sayuk": "накладений платіж"}, {"id": "5:Nachtsprung", "m": "5", "de": "der Nachtsprung", "info": "der, -sprünge", "uk": "нічне перевезення (доставка за ніч)", "say": "der Nachtsprung", "sayuk": "нічне перевезення"}, {"id": "5:Treffpunkt", "m": "5", "de": "der Treffpunkt", "info": "der, -e", "uk": "місце зустрічі", "say": "der Treffpunkt", "sayuk": "місце зустрічі"}, {"id": "5:Umbrücken", "m": "5", "de": "das Umbrücken", "info": "das, ohne Plural", "uk": "обмін змінними кузовами", "say": "das Umbrücken", "sayuk": "обмін змінними кузовами"}, {"id": "5:unfrei", "m": "5", "de": "unfrei", "info": "Ausdruck · Frankatur", "uk": "витрати сплачує одержувач", "say": "unfrei", "sayuk": "витрати сплачує одержувач"}, {"id": "6:Ausweis", "m": "6", "de": "der Ausweis", "info": "der, -e · Personalausweis oder Reisepass", "uk": "посвідчення особи (паспорт)", "say": "der Ausweis", "sayuk": "посвідчення особи"}, {"id": "6:BALM", "m": "6", "de": "das BALM", "info": "das · Bundesamt für Logistik und Mobilität", "uk": "Федеральне відомство з логістики та мобільності (BALM)", "say": "das BALM", "sayuk": "Федеральне відомство з логістики та мобільності"}, {"id": "6:Begleitpapiere", "m": "6", "de": "die Begleitpapiere", "info": "die, nur Plural", "uk": "супровідні документи", "say": "die Begleitpapiere", "sayuk": "супровідні документи"}, {"id": "6:Erlaubnis", "m": "6", "de": "die Erlaubnis", "info": "die, -se · für den gewerblichen Güterkraftverkehr", "uk": "дозвіл (на комерційні вантажні перевезення)", "say": "die Erlaubnis", "sayuk": "дозвіл"}, {"id": "6:EU-Lizenz", "m": "6", "de": "die EU-Lizenz", "info": "die, -en · für internationale Transporte", "uk": "ліцензія ЄС (ліцензія Співтовариства)", "say": "die EU-Lizenz", "sayuk": "ліцензія ЄС"}, {"id": "6:Führerschein", "m": "6", "de": "der Führerschein", "info": "der, -e", "uk": "посвідчення водія", "say": "der Führerschein", "sayuk": "посвідчення водія"}, {"id": "6:Kontrolle", "m": "6", "de": "die Kontrolle", "info": "die, -n", "uk": "перевірка (контроль)", "say": "die Kontrolle", "sayuk": "перевірка"}, {"id": "6:Nachweis", "m": "6", "de": "der Nachweis", "info": "der, -e", "uk": "підтвердження (довідка)", "say": "der Nachweis", "sayuk": "підтвердження"}, {"id": "6:Zulassungsbescheinigung Teil I", "m": "6", "de": "die Zulassungsbescheinigung Teil I", "info": "die, -en · früher Fahrzeugschein", "uk": "свідоцтво про реєстрацію ТЗ, частина I", "say": "die Zulassungsbescheinigung Teil I", "sayuk": "свідоцтво про реєстрацію ТЗ, частина I"}];
+const MODS = {"1": "Modul 1 · Grundlagen Lkw-Verkehr", "2": "Modul 2 · Fahrzeuge und Aufbauten", "3": "Modul 3 · Lademeter und Auslastung", "4": "Modul 4 · Lenkzeiten, Fahrtzeit und Maut", "5": "Modul 5 · Sammelgut", "6": "Modul 6 · Begleitpapiere"};
+const KEY = 'k1-vokabeltrainer-v1';
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { st = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+let dir = 'de', active = new Set(Object.keys(MODS)), cur = null, last = [];
+
+// Module chips
+const modBox = document.getElementById('mods');
+if (Object.keys(MODS).length < 2) { modBox.style.display = 'none'; document.getElementById('modlbl').style.display = 'none'; }
+for (const [m, name] of Object.entries(MODS)) {
+  const b = document.createElement('button'); b.className = 'opt on'; b.textContent = name; b.dataset.m = m;
+  b.onclick = () => {
+    if (active.has(m) && active.size === 1) return;
+    active.has(m) ? active.delete(m) : active.add(m); b.classList.toggle('on'); next();
+  };
+  modBox.appendChild(b);
+}
+document.getElementById('dir').onclick = e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  dir = b.dataset.d; document.querySelectorAll('#dir .opt').forEach(x => x.classList.toggle('on', x === b)); show(cur);
+};
+
+function pool() { return CARDS.filter(c => active.has(c.m)); }
+function weight(c) { const s = st[c.id]; return s === 'r' ? 6 : (s === 'g' ? 1 : 4); }
+function pick() {
+  const p = pool(); if (!p.length) return null;
+  let cand = p.filter(c => !last.includes(c.id)); if (!cand.length) cand = p;
+  let sum = cand.reduce((a, c) => a + weight(c), 0), r = Math.random() * sum;
+  for (const c of cand) { r -= weight(c); if (r <= 0) return c; }
+  return cand[cand.length - 1];
+}
+function esc(t) { return t.replace(/[&<>"]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s])); }
+function deFace(c) { return '<span class="tag">Deutsch</span><div class="big">' + esc(c.de) + '</div><div class="small">' + esc(c.info) + '</div>' +
+  '<button class="say" data-say="' + esc(c.say) + '" data-lang="de">DE ▶</button>'; }
+function ukFace(c) { return '<span class="tag">Українська</span><div class="big" lang="uk" style="font-size:28px">' + esc(c.uk) + '</div>' +
+  '<button class="say" data-say="' + esc(c.sayuk) + '" data-lang="uk">UA ▶</button>'; }
+function show(c) {
+  if (!c) return;
+  const card = document.getElementById('card');
+  card.classList.remove('flipped');
+  const f = dir === 'de' ? deFace(c) : ukFace(c), b = dir === 'de' ? ukFace(c) : deFace(c);
+  document.getElementById('front').innerHTML = f + '<span class="flipnote">klicken zum Umdrehen · натисни, щоб перевернути</span>';
+  document.getElementById('back').innerHTML = b;
+  document.getElementById('yes').disabled = document.getElementById('no').disabled = true;
+}
+function stats() {
+  const p = pool(); let n = 0, r = 0, g = 0;
+  p.forEach(c => { const s = st[c.id]; s === 'g' ? g++ : s === 'r' ? r++ : n++; });
+  document.getElementById('sNew').textContent = 'neu / нові: ' + n;
+  document.getElementById('sRed').textContent = '👎 ' + r;
+  document.getElementById('sGreen').textContent = '👍 ' + g;
+  document.getElementById('count').textContent = p.length + ' Karten · карток';
+}
+function next() { cur = pick(); if (cur) { last.push(cur.id); if (last.length > 3) last.shift(); } show(cur); stats(); }
+document.getElementById('scene').onclick = e => {
+  if (e.target.closest('.say')) return;
+  document.getElementById('card').classList.toggle('flipped');
+  document.getElementById('yes').disabled = document.getElementById('no').disabled = false;
+};
+document.getElementById('yes').onclick = () => { st[cur.id] = 'g'; save(); next(); };
+document.getElementById('no').onclick = () => { st[cur.id] = 'r'; save(); next(); };
+document.getElementById('reset').onclick = () => { pool().forEach(c => delete st[c.id]); save(); next(); };
+
+// Sprachausgabe
+let voices = [];
+function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function say(text, lang) {
+  const msg = document.getElementById('voicemsg');
+  if (!window.speechSynthesis) { msg.textContent = 'Dieser Browser unterstützt keine Sprachausgabe. / Цей браузер не підтримує озвучення.'; msg.style.display = 'block'; return; }
+  const code = lang === 'uk' ? 'uk' : 'de';
+  const v = voices.find(x => x.lang && x.lang.toLowerCase().startsWith(code));
+  if (!v && code === 'uk') { msg.textContent = 'Auf diesem Gerät ist keine ukrainische Stimme installiert. / На цьому пристрої не встановлено українського голосу.'; msg.style.display = 'block'; return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = code === 'uk' ? 'uk-UA' : 'de-DE'; if (v) u.voice = v; u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); say(b.dataset.say, b.dataset.lang); } });
+next();
+</script>
+</body>
+</html>
