@@ -184,7 +184,18 @@ summary { color:var(--ink); }
     let voices = [];
     function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
     if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-    function say(text, lang) {
+    // Abkürzungen Buchstabe für Buchstabe sprechen (nur deutsche Stimme)
+const ABBR_WORDS = ['FIATA','IATA','ATLAS','REX','DIN','NATO','UNO'];
+function spellAbbr(t) {
+  return String(t).replace(/[A-Za-zÄÖÜäöüß\/]+/g, w => {
+    const L = w.replace(/\//g, '');
+    if (/^(Lkw|Pkw|Kfz)s?$/.test(L)) return L.replace(/s$/, '').toUpperCase().split('').join(' ') + (/s$/.test(L) ? 's' : '');
+    const up = (L.match(/[A-ZÄÖÜ]/g) || []).length, low = (L.match(/[a-zäöüß]/g) || []).length;
+    if (up >= 2 && low <= 1 && L.length <= 7 && !ABBR_WORDS.includes(L.toUpperCase())) return L.toUpperCase().split('').join(' ');
+    return w;
+  });
+}
+function say(text, lang) {
       const msg = document.getElementById('voicemsg');
       if (!window.speechSynthesis) { msg.textContent = 'Dieser Browser unterstützt keine Sprachausgabe.'; msg.style.display = 'block'; return; }
       const code = lang === 'uk' ? 'uk' : 'de';
@@ -194,7 +205,7 @@ summary { color:var(--ink); }
         msg.style.display = 'block'; return;
       }
       speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      const u = new SpeechSynthesisUtterance(code === 'de' ? spellAbbr(text) : text);
       u.lang = code === 'uk' ? 'uk-UA' : 'de-DE';
       if (v) u.voice = v;
       u.rate = 0.9;
