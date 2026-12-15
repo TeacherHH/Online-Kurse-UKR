@@ -177,6 +177,17 @@ document.getElementById('reset').onclick = () => { pool().forEach(c => delete st
 let voices = [];
 function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
 if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+// Abkürzungen Buchstabe für Buchstabe sprechen (nur deutsche Stimme)
+const ABBR_WORDS = ['FIATA','IATA','ATLAS','REX','DIN','NATO','UNO'];
+function spellAbbr(t) {
+  return String(t).replace(/[A-Za-zÄÖÜäöüß\/]+/g, w => {
+    const L = w.replace(/\//g, '');
+    if (/^(Lkw|Pkw|Kfz)s?$/.test(L)) return L.replace(/s$/, '').toUpperCase().split('').join(' ') + (/s$/.test(L) ? 's' : '');
+    const up = (L.match(/[A-ZÄÖÜ]/g) || []).length, low = (L.match(/[a-zäöüß]/g) || []).length;
+    if (up >= 2 && low <= 1 && L.length <= 7 && !ABBR_WORDS.includes(L.toUpperCase())) return L.toUpperCase().split('').join(' ');
+    return w;
+  });
+}
 function say(text, lang) {
   const msg = document.getElementById('voicemsg');
   if (!window.speechSynthesis) { msg.textContent = 'Dieser Browser unterstützt keine Sprachausgabe. / Цей браузер не підтримує озвучення.'; msg.style.display = 'block'; return; }
@@ -184,7 +195,7 @@ function say(text, lang) {
   const v = voices.find(x => x.lang && x.lang.toLowerCase().startsWith(code));
   if (!v && code === 'uk') { msg.textContent = 'Auf diesem Gerät ist keine ukrainische Stimme installiert. / На цьому пристрої не встановлено українського голосу.'; msg.style.display = 'block'; return; }
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text); u.lang = code === 'uk' ? 'uk-UA' : 'de-DE'; if (v) u.voice = v; u.rate = 0.9;
+  const u = new SpeechSynthesisUtterance(code === 'de' ? spellAbbr(text) : text); u.lang = code === 'uk' ? 'uk-UA' : 'de-DE'; if (v) u.voice = v; u.rate = 0.9;
   speechSynthesis.speak(u);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); say(b.dataset.say, b.dataset.lang); } });
