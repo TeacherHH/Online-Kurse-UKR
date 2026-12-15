@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs 1 · Modul 3 – Übungen</title>
+<style>
+:root { --ink:#23272E; --navy:#23272E; --accent:#B83A2B; --soft:#F5F5F3; --line:#E6E6E3; --muted:#5B616B; --ok:#2E7D4F; --okbg:#E6F3EB; --bad:#A8580F; --badbg:#FCF1E4; }
+* { box-sizing:border-box; }
+body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color:var(--ink); line-height:1.5; font-size:18px; }
+header, main { max-width:860px; margin:0 auto; padding:0 20px; }
+header { padding-top:24px; }
+.kicker { color:var(--muted); font-size:15px; }
+h1 { color:var(--navy); margin:4px 0 16px; font-size:30px; }
+.card { background:var(--soft); border-radius:14px; padding:18px 20px; margin:0 0 24px; }
+.card h2 { margin:0 0 6px; color:var(--navy); font-size:22px; }
+.instr { margin:0 0 14px; }
+.instr [lang=uk] { display:block; color:var(--muted); font-size:16px; }
+.row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:8px 10px; border-radius:8px; background:#fff; margin-bottom:8px; border:2px solid transparent; }
+.row .q { flex:1 1 260px; }
+.row.ok { border-color:var(--ok); background:var(--okbg); }
+.row.bad { border-color:var(--bad); background:var(--badbg); }
+.why { flex-basis:100%; font-size:15px; color:var(--ink); display:none; }
+.row.checked .why { display:block; }
+select { font-family:inherit; font-size:17px; padding:4px 8px; border-radius:6px; border:1px solid var(--line); background:#fff; max-width:100%; }
+.opts { display:flex; gap:6px; flex-wrap:wrap; }
+.opt, .mbtn { font-family:inherit; font-size:16px; padding:6px 14px; border-radius:18px; border:2px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer; }
+.opt[aria-pressed=true] { background:var(--navy); color:#fff; }
+.gapsel { margin:0 4px; }
+.match { display:grid; grid-template-columns:1fr 1fr; gap:10px 20px; }
+.match .col { display:flex; flex-direction:column; gap:8px; }
+.mbtn { text-align:left; border-radius:8px; }
+.mbtn.sel { background:var(--accent); border-color:var(--accent); color:#fff; }
+.mbtn.done { border-color:var(--ok); background:var(--okbg); color:var(--ok); cursor:default; }
+.mbtn.wrong { border-color:var(--bad); background:var(--badbg); }
+.actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+.actions button { font-family:inherit; font-size:16px; padding:8px 18px; border-radius:20px; cursor:pointer; border:0; }
+.check { background:var(--navy); color:#fff; }
+.solve, .reset { background:#fff; color:var(--navy); border:1px solid var(--line) !important; }
+.score { font-weight:700; }
+#total { background:var(--navy); color:#fff; border-radius:14px; padding:16px 20px; margin-bottom:40px; font-size:20px; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="mglc-design-a">
+/* MGLC Design A (Dez. 2026) – Onboarding, alle Seiten */
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+button, select, input, textarea { font-family: inherit; }
+.brandbar { border-bottom:1px solid #E6E6E3; background:#fff; }
+.brandbar .inner { max-width:820px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.brandbar .logo { position:relative; width:30px; height:30px; flex:none; }
+.brandbar .logo i { position:absolute; display:block; }
+.brandbar .logo i:first-child { left:0; bottom:0; width:23px; height:23px; background:#B83A2B; border-radius:3px; }
+.brandbar .logo i:last-child { right:0; top:0; width:12px; height:12px; background:#5B616B; border-radius:2px; }
+.brandbar .name { display:flex; flex-direction:column; line-height:1.15; color:#23272E; }
+.brandbar .name b { font-size:16px; }
+.brandbar .name small { font-size:13px; color:#5B616B; }
+.kicker { color:#B83A2B !important; font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
+.merke, .merkbox { background:#F8E6E3; border:0; border-radius:12px; }
+.merke-lbl { background:#B83A2B; border-radius:999px; padding:2px 12px; }
+.check, #submit { border-radius:8px; min-height:44px; }
+#total { border-radius:16px; }
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="inner"><span class="logo" aria-hidden="true"><i></i><i></i></span><span class="name"><b>Onboarding Spedition</b><small>Kurs 1 · Landverkehr</small></span></div></div>
+<header>
+  <div class="kicker">Kurs 1 · Modul 3 Lademeter und Auslastung</div>
+  <h1>Übungen: Lademeter und Auslastung</h1>
+</header>
+<main id="app"></main>
+<main><div id="total">Gesamt: 0 von 0 Punkten</div></main>
+<script>
+const EX = [{"id": "u1", "type": "select", "title": "Übung 1 · Wie viele Lademeter?", "de": "Wähle den richtigen Lademeterbedarf. Achte auf Packstücke, die breiter als 1,20 m sind.", "uk": "Обери правильну кількість вантажних метрів. Зверни увагу на вантажні місця, ширші за 1,20 м.", "items": [{"q": "10 Europaletten (nicht stapelbar)", "a": "4,0 Lademeter", "opts": ["2,0 Lademeter", "3,3 Lademeter", "4,0 Lademeter", "8,0 Lademeter"]}, {"q": "6 Industriepaletten (nicht stapelbar)", "a": "3,0 Lademeter", "opts": ["2,4 Lademeter", "3,0 Lademeter", "3,6 Lademeter", "6,0 Lademeter"]}, {"q": "5 Halbpaletten (nicht stapelbar)", "a": "1,0 Lademeter", "opts": ["0,5 Lademeter", "1,0 Lademeter", "1,5 Lademeter", "2,0 Lademeter"]}, {"q": "Kiste 1,20 × 1,00 m (nicht stapelbar)", "a": "0,5 Lademeter", "opts": ["0,5 Lademeter", "1,0 Lademeter", "1,2 Lademeter", "2,4 Lademeter"]}, {"q": "Kiste 1,80 × 1,30 m (nicht stapelbar)", "a": "1,3 Lademeter", "opts": ["0,975 Lademeter", "1,3 Lademeter", "1,8 Lademeter", "2,4 Lademeter"]}, {"q": "Maschine 3,00 × 2,20 m (nicht stapelbar)", "a": "3,0 Lademeter", "opts": ["2,2 Lademeter", "2,75 Lademeter", "3,0 Lademeter", "6,6 Lademeter"]}]}, {"id": "u2", "type": "select", "title": "Übung 2 · Stellplätze und Stapelfaktor", "de": "Wähle die richtige Antwort.", "uk": "Обери правильну відповідь.", "items": [{"q": "Stellplätze auf einem Sattelauflieger, rechnerisch", "a": "34", "opts": ["33", "34", "36", "38"]}, {"q": "Europaletten auf einem Sattelauflieger, in der Praxis", "a": "33", "opts": ["33", "34", "36", "38"]}, {"q": "Stellplätze auf einer Wechselbrücke mit 7,82 m", "a": "19", "opts": ["18", "19", "20", "38"]}, {"q": "Stellplätze auf einem Gliederzug mit zwei Wechselbrücken", "a": "38", "opts": ["19", "34", "36", "38"]}, {"q": "12 Europaletten mit Stapelfaktor 1: Wie viele Stellplätze?", "a": "6", "opts": ["4", "6", "12", "24"]}, {"q": "9 Europaletten mit Stapelfaktor 2: Wie viele Lademeter?", "a": "1,2 Lademeter", "opts": ["1,2 Lademeter", "1,8 Lademeter", "3,6 Lademeter", "0,9 Lademeter"]}]}, {"id": "u3", "type": "buttons", "title": "Übung 3 · Passt die Zuladung?", "de": "Sattelzug mit 13,6 Lademetern und 24 t Nutzlast. Schon geladen: 10,2 Lademeter und 17,5 t. Passt die zusätzliche Sendung?", "uk": "Сідельний автопоїзд: 13,6 вантажних метра і 24 т вантажопідйомності. Уже завантажено 10,2 вантажних метра і 17,5 т. Чи поміститься додаткове відправлення?", "opts": ["passt", "passt nicht"], "items": [{"q": "Zusätzlich: 8 Europaletten, nicht stapelbar, je 700 kg", "a": "passt", "why": "Lademeter: 10,2 + 3,2 = 13,4 ≤ 13,6. Gewicht: 17,5 + 5,6 = 23,1 t ≤ 24 t."}, {"q": "Zusätzlich: 2 Kisten 1,90 × 1,40 m, je 900 kg", "a": "passt", "why": "Lademeter: 10,2 + 2,8 = 13,0 ≤ 13,6. Gewicht: 17,5 + 1,8 = 19,3 t ≤ 24 t."}, {"q": "Zusätzlich: 4 Industriepaletten, nicht stapelbar, je 1.800 kg", "a": "passt nicht", "why": "Lademeter: 10,2 + 2,0 = 12,2 ≤ 13,6. Gewicht: 17,5 + 7,2 = 24,7 t > 24 t."}, {"q": "Zusätzlich: 10 Europaletten, nicht stapelbar, je 200 kg", "a": "passt nicht", "why": "Lademeter: 10,2 + 4,0 = 14,2 > 13,6. Gewicht: 17,5 + 2,0 = 19,5 t ≤ 24 t."}, {"q": "Zusätzlich: 6 Europaletten mit Stapelfaktor 1, je 400 kg", "a": "passt", "why": "Lademeter: 10,2 + 1,2 = 11,4 ≤ 13,6. Gewicht: 17,5 + 2,4 = 19,9 t ≤ 24 t."}]}, {"id": "u4", "type": "select", "title": "Übung 4 · Auslastungsgrad", "de": "Rechne und wähle das richtige Ergebnis.", "uk": "Обчисли й обери правильний результат.", "items": [{"q": "Sattelzug mit 13,6 Lademetern, geladen sind 10,2 Lademeter: Auslastungsgrad nach Lademetern?", "a": "75,00 %", "opts": ["25,00 %", "60,00 %", "75,00 %", "86,25 %"]}, {"q": "Sattelzug mit 24 t Nutzlast, die Ladung wiegt 12 t: Auslastungsgrad nach Nutzlast?", "a": "50,00 %", "opts": ["40,00 %", "50,00 %", "57,50 %", "60,00 %"]}, {"q": "Wechselbrücke mit 7,82 Lademetern, geladen sind 6,0 Lademeter: Auslastungsgrad nach Lademetern?", "a": "76,73 %", "opts": ["23,27 %", "61,38 %", "76,73 %", "88,24 %"]}, {"q": "Sattelzug mit 13,6 Lademetern, geladen sind 30 Europaletten: Auslastungsgrad nach Lademetern?", "a": "88,24 %", "opts": ["11,76 %", "70,59 %", "88,24 %", "99,50 %"]}]}, {"id": "u5", "type": "gap", "title": "Übung 5 · Lückentext", "de": "Setze die Fachbegriffe ein. Jeder Begriff passt genau einmal.", "uk": "Встав фахові терміни. Кожен термін підходить лише один раз.", "items": [{"q": "Ein ___ ist ein Meter Ladelänge in voller Breite.", "a": "Lademeter"}, {"q": "Die ___ ist 1,20 × 0,80 m groß.", "a": "Europalette"}, {"q": "Die ___ ist 1,20 × 1,00 m groß und braucht 0,5 Lademeter.", "a": "Industriepalette"}, {"q": "Die ___ braucht nur 0,2 Lademeter.", "a": "Halbpalette"}, {"q": "Ein ___ ist der Platz für eine Europalette.", "a": "Stellplatz"}, {"q": "Wie viele Paletten man stapeln darf, zeigt der ___.", "a": "Stapelfaktor"}, {"q": "Den Stapelfaktor findest du im ___.", "a": "Speditionsauftrag"}, {"q": "Ein normaler Auflieger hat rund 2,70 m ___.", "a": "Innenhöhe"}, {"q": "Die kürzere Seite einer breiten Kiste zeigt in ___.", "a": "Fahrtrichtung"}, {"q": "Den ___ prüfst du nach Lademetern und nach Nutzlast.", "a": "Auslastungsgrad"}], "bank": ["Auslastungsgrad", "Europalette", "Fahrtrichtung", "Halbpalette", "Industriepalette", "Innenhöhe", "Lademeter", "Speditionsauftrag", "Stapelfaktor", "Stellplatz"]}, {"id": "u6", "type": "match", "title": "Übung 6 · Wörter verbinden", "de": "Klicke links auf ein deutsches Wort und rechts auf die ukrainische Übersetzung.", "uk": "Натисни ліворуч на німецьке слово, а праворуч – на український переклад.", "items": [{"q": "die Europalette", "a": "європіддон (європалета)"}, {"q": "die Halbpalette", "a": "напівпіддон"}, {"q": "der Stellplatz", "a": "палетомісце"}, {"q": "der Stapelfaktor", "a": "коефіцієнт штабелювання"}, {"q": "die Innenhöhe", "a": "внутрішня висота"}, {"q": "die Fahrtrichtung", "a": "напрямок руху"}, {"q": "der Auslastungsgrad", "a": "ступінь завантаження"}, {"q": "die Kiste", "a": "ящик"}]}];
+const state = {};
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function el(tag, attrs, html) { const e = document.createElement(tag); Object.assign(e, attrs || {}); if (html !== undefined) e.innerHTML = html; return e; }
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function build(ex) {
+  const card = el('section', {className: 'card', id: ex.id});
+  card.append(el('h2', {}, esc(ex.title)));
+  card.append(el('p', {className: 'instr'}, esc(ex.de) + '<span lang="uk">' + esc(ex.uk) + '</span>'));
+  const box = el('div'); card.append(box);
+  state[ex.id] = {score: 0, max: ex.items.length};
+  if (ex.type === 'select' || ex.type === 'gap') {
+    ex.items.forEach((it, i) => {
+      const row = el('div', {className: 'row'});
+      const opts = ex.type === 'gap' ? ex.bank : it.opts;
+      const sel = '<select data-i="' + i + '"><option value="">– wählen –</option>' + opts.map(o => '<option>' + esc(o) + '</option>').join('') + '</select>';
+      if (ex.type === 'gap') row.append(el('div', {className: 'q'}, (i + 1) + '. ' + esc(it.q).replace('___', '<span class="gapsel">' + sel + '</span>')));
+      else { row.append(el('div', {className: 'q'}, esc(it.q))); row.insertAdjacentHTML('beforeend', sel); }
+      box.append(row);
+    });
+  } else if (ex.type === 'buttons') {
+    ex.items.forEach((it, i) => {
+      const row = el('div', {className: 'row'});
+      row.append(el('div', {className: 'q'}, esc(it.q)));
+      const o = el('div', {className: 'opts'});
+      ex.opts.forEach(op => {
+        const b = el('button', {className: 'opt', type: 'button'}, esc(op));
+        b.setAttribute('aria-pressed', 'false'); b.dataset.v = op; b.dataset.i = i;
+        b.onclick = () => { o.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+        o.append(b);
+      });
+      row.append(o);
+      if (it.why) row.append(el('div', {className: 'why'}, esc(it.why)));
+      box.append(row);
+    });
+  } else if (ex.type === 'match') {
+    const m = el('div', {className: 'match'});
+    const L = el('div', {className: 'col'}), R = el('div', {className: 'col'});
+    let pick = null;
+    shuffle(ex.items).forEach(it => { const b = el('button', {className: 'mbtn', type: 'button'}, esc(it.q)); b.dataset.k = it.q; L.append(b); });
+    shuffle(ex.items).forEach(it => { const b = el('button', {className: 'mbtn', type: 'button', lang: 'uk'}, esc(it.a)); b.dataset.k = it.q; R.append(b); });
+    L.onclick = e => { const b = e.target.closest('.mbtn'); if (!b || b.classList.contains('done')) return; L.querySelectorAll('.mbtn').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); pick = b; };
+    R.onclick = e => {
+      const b = e.target.closest('.mbtn'); if (!b || !pick || b.classList.contains('done')) return;
+      if (b.dataset.k === pick.dataset.k) { b.classList.add('done'); pick.classList.add('done'); pick.classList.remove('sel'); pick = null; }
+      else { b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 600); state[ex.id].errors = (state[ex.id].errors || 0) + 1; }
+      updateMatch(ex, card);
+    };
+    m.append(L, R); box.append(m);
+  }
+  const act = el('div', {className: 'actions'});
+  const score = el('span', {className: 'score'});
+  if (ex.type !== 'match') {
+    const c = el('button', {className: 'check', type: 'button'}, 'Prüfen'); c.onclick = () => check(ex, card, score); act.append(c);
+    const s = el('button', {className: 'solve', type: 'button'}, 'Lösung zeigen'); s.onclick = () => solve(ex, card, score); act.append(s);
+  }
+  const r = el('button', {className: 'reset', type: 'button'}, 'Neu starten');
+  r.onclick = () => { const n = build(ex); card.replaceWith(n); state[ex.id].score = 0; total(); };
+  act.append(r, score);
+  card.append(act);
+  card._score = score;
+  return card;
+}
+function answerOf(ex, card, i) {
+  if (ex.type === 'buttons') { const b = card.querySelector('.opt[data-i="' + i + '"][aria-pressed="true"]'); return b ? b.dataset.v : ''; }
+  return card.querySelector('select[data-i="' + i + '"]').value;
+}
+function check(ex, card, score) {
+  let n = 0;
+  card.querySelectorAll('.row').forEach((row, i) => {
+    const ok = answerOf(ex, card, i) === ex.items[i].a;
+    row.classList.toggle('ok', ok); row.classList.toggle('bad', !ok); row.classList.add('checked');
+    if (ok) n++;
+  });
+  state[ex.id].score = n;
+  score.textContent = n + ' von ' + ex.items.length + ' richtig';
+  total();
+}
+function solve(ex, card, score) {
+  ex.items.forEach((it, i) => {
+    if (ex.type === 'buttons') card.querySelectorAll('.opt[data-i="' + i + '"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === it.a));
+    else card.querySelector('select[data-i="' + i + '"]').value = it.a;
+  });
+  card.querySelectorAll('.row').forEach(r => { r.classList.remove('bad'); r.classList.add('ok', 'checked'); });
+  score.textContent = 'Lösung angezeigt';
+}
+function updateMatch(ex, card) {
+  const done = card.querySelectorAll('.col:first-child .mbtn.done').length;
+  state[ex.id].score = Math.max(0, done - (state[ex.id].errors || 0));
+  card._score.textContent = done + ' von ' + ex.items.length + ' verbunden' + (state[ex.id].errors ? ' · ' + state[ex.id].errors + ' Fehlversuche' : '');
+  total();
+}
+function total() {
+  let s = 0, m = 0; for (const k in state) { s += state[k].score; m += state[k].max; }
+  document.getElementById('total').textContent = 'Gesamt: ' + s + ' von ' + m + ' Punkten';
+}
+const app = document.getElementById('app');
+EX.forEach(ex => app.append(build(ex)));
+total();
+</script>
+</body>
+</html>
