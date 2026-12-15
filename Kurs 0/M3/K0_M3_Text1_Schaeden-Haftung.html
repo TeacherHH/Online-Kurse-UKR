@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+    <html lang="de">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kurs 0 · Modul 3 – Text 1: Schäden und Haftung</title>
+    <style>
+    :root { --ink:#23272E; --navy:#23272E; --accent:#B83A2B; --soft:#F5F5F3; --line:#E6E6E3; --muted:#5B616B; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color:var(--ink); background:#fff; line-height:1.6; font-size:18px; }
+    header { padding:24px 20px 8px; max-width:820px; margin:0 auto; }
+    header .kicker { color:var(--muted); font-size:15px; }
+    h1 { margin:4px 0 12px; color:var(--navy); font-size:30px; line-height:1.25; }
+    main { max-width:820px; margin:0 auto; padding:16px 20px 60px; }
+    .levelbar { position:sticky; top:0; z-index:5; background:var(--navy); color:#fff; }
+    .levelbar .inner { max-width:820px; margin:0 auto; padding:10px 20px; display:grid; grid-template-columns:auto 1fr; gap:10px 14px; align-items:center; }
+    @media (max-width:560px) { .levelbar .inner { grid-template-columns:1fr; gap:6px; } }
+    .levelbar .lbl { font-weight:700; font-size:16px; }
+    .levelbar .lbl [lang=uk] { font-weight:400; color:#E6E6E3; }
+    .levels { display:flex; gap:8px; flex-wrap:wrap; }
+    .levels button { border:2px solid #fff; background:transparent; color:#fff; padding:6px 16px; border-radius:20px; font-size:16px; cursor:pointer; font-family:inherit; }
+    .levels button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+    .hint { background:var(--soft); border-radius:10px; padding:10px 14px; font-size:15px; margin:12px 0 20px; }
+    .hint [lang=uk] { color:var(--muted); display:block; }
+    h2 { color:var(--navy); font-size:22px; margin:28px 0 6px; }
+    .term { font-weight:700; border-bottom:2px dotted var(--accent); cursor:help; }
+    .term:focus { outline:2px solid var(--accent); outline-offset:2px; }
+    #tip { position:absolute; z-index:10; display:none; background:var(--navy); color:#fff; border-radius:10px; padding:10px 12px; max-width:320px; box-shadow:0 4px 16px rgba(0,0,0,.2); font-size:16px; line-height:1.4; }
+    #tip .de { font-weight:700; }
+    #tip .art { color:#E6E6E3; font-size:14px; }
+    #tip .uk { margin:4px 0 8px; font-size:17px; }
+    #tip button, .say { font-family:inherit; font-size:14px; border:0; border-radius:14px; padding:4px 10px; cursor:pointer; }
+    #tip button { background:var(--accent); color:#fff; margin-right:6px; }
+    .say { background:var(--soft); color:var(--navy); border:1px solid var(--line); }
+    .say:hover { background:#ECECEA; }
+    section.level { display:none; }
+    section.level.active { display:block; }
+    .tcard, .hcard { display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:26px 0 10px; }
+    .hcard { background:#F8E6E3; border-color:#E6E6E3; margin-top:30px; }
+    .hcard h2 { margin:0; }
+    .tcode { background:var(--navy); color:#fff; font-weight:700; font-size:20px; letter-spacing:1px; border-radius:8px; padding:6px 12px; min-width:44px; text-align:center; }
+    .tname { font-weight:700; color:var(--navy); font-size:18px; line-height:1.2; }
+    .hcard .tname { font-size:21px; }
+    .tname small { display:block; font-weight:400; color:var(--muted); font-size:14px; }
+    .ttags { margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; }
+    .tag { background:#fff; border:1px solid var(--line); border-radius:12px; padding:2px 10px; font-size:13px; color:var(--ink); }
+    .merke { border:2px solid var(--navy); background:#F8E6E3; border-radius:12px; padding:12px 16px; margin:22px 0 8px; }
+    .merke-lbl { display:inline-block; background:var(--navy); color:#fff; font-weight:700; font-size:14px; border-radius:6px; padding:2px 10px; margin-bottom:6px; }
+    .merke-lbl [lang=uk] { font-weight:400; color:#E6E6E3; }
+    .merke p { margin:4px 0 0; font-weight:600; }
+    .ua { display:none; color:#4A4F57; font-size:16px; background:var(--soft); border-radius:8px; padding:8px 12px; margin:-6px 0 18px; }
+    .ua p { margin:0 0 8px; }
+    div.ua { margin-top:10px; }
+    body.show-ua .ua { display:block; }
+    .uabtn { border:2px solid #fff; background:transparent; color:#fff; padding:6px 14px; border-radius:20px; font-size:15px; cursor:pointer; font-family:inherit; }
+    .uabtn[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+    details { margin-top:40px; border-top:1px solid var(--line); padding-top:16px; }
+    summary { cursor:pointer; font-size:20px; color:var(--navy); font-weight:700; }
+    table { border-collapse:collapse; width:100%; margin-top:12px; font-size:16px; }
+    td { border-bottom:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+    td .art { color:var(--muted); font-size:14px; }
+    td.aud { white-space:nowrap; }
+    #voicemsg { display:none; background:#FFF4E5; border-radius:8px; padding:8px 12px; font-size:15px; margin:10px 0; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="mglc-design-a">
+/* MGLC Design A (Dez. 2026) – Onboarding, alle Seiten */
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+button, select, input, textarea { font-family: inherit; }
+.brandbar { border-bottom:1px solid #E6E6E3; background:#fff; }
+.brandbar .inner { max-width:820px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.brandbar .logo { position:relative; width:30px; height:30px; flex:none; }
+.brandbar .logo i { position:absolute; display:block; }
+.brandbar .logo i:first-child { left:0; bottom:0; width:23px; height:23px; background:#B83A2B; border-radius:3px; }
+.brandbar .logo i:last-child { right:0; top:0; width:12px; height:12px; background:#5B616B; border-radius:2px; }
+.brandbar .name { display:flex; flex-direction:column; line-height:1.15; color:#23272E; }
+.brandbar .name b { font-size:16px; }
+.brandbar .name small { font-size:13px; color:#5B616B; }
+.kicker { color:#B83A2B !important; font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
+.merke, .merkbox { background:#F8E6E3; border:0; border-radius:12px; }
+.merke-lbl { background:#B83A2B; border-radius:999px; padding:2px 12px; }
+.check, #submit { border-radius:8px; min-height:44px; }
+#total { border-radius:16px; }
+/* MGLC Design A (Dez. 2026) – Onboarding-Textseiten */
+:root { --ink:#23272E; --navy:#23272E; --accent:#B83A2B; --soft:#F5F5F3; --line:#E6E6E3; --muted:#5B616B; }
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; font-size:17px; line-height:1.65; color:var(--ink); }
+header { padding:32px 20px 16px; }
+header .kicker { color:var(--accent); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+h1 { color:var(--ink); font-size:36px; font-weight:800; letter-spacing:-0.02em; line-height:1.1; margin:8px 0 8px; }
+h2 { color:var(--ink); font-weight:700; letter-spacing:-0.01em; }
+.levelbar { background:var(--soft); color:var(--ink); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.levelbar .lbl { font-size:15px; font-weight:600; color:#4A4F57; }
+.levelbar .lbl [lang=uk] { color:var(--muted); font-weight:400; }
+.levels button, .uabtn { border:1px solid #C9CCD1; background:#fff; color:var(--ink); border-radius:8px; min-height:44px; padding:0 18px; font-size:15px; font-weight:600; }
+.levels button[aria-pressed="true"], .uabtn[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+.hint { background:var(--soft); border-radius:12px; padding:14px 18px; color:#4A4F57; }
+.hint [lang=uk] { color:var(--muted); }
+.term { border-bottom:2px dotted var(--accent); }
+.term:focus { outline-color:var(--accent); }
+#tip { background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:0 8px 24px rgba(35,39,46,.14); }
+#tip .art { color:var(--muted); }
+#tip .uk { color:var(--accent); font-weight:600; }
+#tip button { background:var(--ink); color:#fff; border-radius:8px; min-height:36px; padding:4px 12px; }
+#tip button + button { background:#fff; color:var(--ink); border:1px solid #C9CCD1; }
+.say { background:#fff; color:var(--ink); border:1px solid #C9CCD1; border-radius:8px; }
+.say:hover { background:var(--soft); }
+.tcard, .hcard { background:var(--soft); border:0; border-radius:12px; padding:12px 14px; }
+.hcard { background:var(--soft); }
+.tcode { background:var(--accent); border-radius:10px; }
+.tname { color:var(--ink); }
+.tag { border-color:var(--line); border-radius:999px; padding:3px 11px; font-weight:600; color:#4A4F57; }
+.ua { color:#4A4F57; background:var(--soft); border-radius:10px; }
+summary { color:var(--ink); }
+#voicemsg { background:#F8E6E3; border-radius:10px; }
+</style>
+</head>
+    <body>
+<div class="brandbar"><div class="inner"><span class="logo" aria-hidden="true"><i></i><i></i></span><span class="name"><b>Onboarding Spedition</b><small>Kurs 0 · Grundlagen der Spedition</small></span></div></div>
+    <header>
+      <div class="kicker">Kurs 0 · Modul 3 Schäden · Text 1 von 5 · passend zu Video 1</div>
+      <h1>Schäden und Haftung</h1>
+    </header>
+    <nav class="levelbar" aria-label="Sprachniveau wählen">
+      <div class="inner">
+        <span class="lbl">Sprachniveau <span lang="uk">/ Рівень мови</span>:</span>
+        <div class="levels" role="group">
+          <button data-level="a2" aria-pressed="false">1 – einfach</button>
+          <button data-level="b1" aria-pressed="true">2 – mittel</button>
+          <button data-level="orig" aria-pressed="false">3 – Original</button>
+        </div>
+        
+      </div>
+    </nav>
+    <main>
+      <div class="hint">Fahre mit der Maus über ein <span class="term" style="cursor:default">markiertes Wort</span> oder tippe darauf. Du siehst die Übersetzung und kannst das Wort anhören.
+        <span lang="uk">Наведи курсор на <b>виділене слово</b> або торкнися його – побачиш переклад і зможеш прослухати слово.</span></div>
+      <div id="voicemsg"></div>
+      <section class="level active" id="b1"><div class="hcard"><span class="tcode">1</span><h2 class="tname">Schäden und Haftung<small lang="uk">Шкода та відповідальність</small></h2><span class="ttags"><span class="tag">Güterschaden</span><span class="tag">ADSp</span></span></div>
+<p>Schäden gehören zum Speditionsgeschäft dazu. Unsere Kunden übergeben uns Sendungen. Manchmal werden diese Sendungen beschädigt oder zerstört. Manchmal gehen sie auch verloren. Das passiert nicht mit allen Sendungen, aber es kommt immer wieder vor. So entstehen verschiedene Arten von Schäden. Die offensichtlichen Schäden nennen wir <span class="term" tabindex="0" data-k="Güterschaden">Güterschäden</span>. Ein Güterschaden liegt vor, wenn Güter beschädigt, zerstört oder verloren sind.</p>
+<p>Bei einem Güterschaden hält uns unser <span class="term" tabindex="0" data-k="Auftraggeber">Auftraggeber</span> meistens <span class="term" tabindex="0" data-k="haftbar halten">haftbar</span>. Das heißt: Er will, dass wir ihm den Schaden ersetzen. Wir müssen dann herausfinden, wo auf dem Transport der Schaden entstanden ist. Denn davon hängt ab, wer für den Schaden <span class="term" tabindex="0" data-k="haften">haftet</span> und auf welcher <span class="term" tabindex="0" data-k="Rechtsgrundlage">Rechtsgrundlage</span>. <span class="term" tabindex="0" data-k="Haftung">Haftung</span> bedeutet aber nicht, dass immer der ganze Schaden ersetzt wird.</p>
+<p>Fast alle Speditionen in Deutschland arbeiten mit denselben Geschäftsbedingungen. Sie heißen <span class="term" tabindex="0" data-k="ADSp">Allgemeine Deutsche Spediteurbedingungen</span>, kurz <span class="term" tabindex="0" data-k="ADSp">ADSp</span>. Die aktuelle Fassung sind die ADSp 2017. Die ADSp gelten, wenn sie im Vertrag vereinbart sind.</p>
+<div class="merke"><span class="merke-lbl">Merke <span lang="uk">/ Запам’ятай</span></span><p>Haftung heißt nicht, dass der ganze Schaden ersetzt wird. Meist ist die Haftung begrenzt.</p></div></section>
+      <section class="level" id="a2"><div class="hcard"><span class="tcode">1</span><h2 class="tname">Schäden und Haftung<small lang="uk">Шкода та відповідальність</small></h2><span class="ttags"><span class="tag">Güterschaden</span><span class="tag">ADSp</span></span></div>
+<p>In der Spedition gibt es immer wieder Schäden. Kunden geben uns Sendungen. Manchmal wird eine Sendung beschädigt. Manchmal wird sie zerstört oder geht verloren. Das nennen wir einen <span class="term" tabindex="0" data-k="Güterschaden">Güterschaden</span>.</p>
+<p>Dann hält uns der <span class="term" tabindex="0" data-k="Auftraggeber">Auftraggeber</span> <span class="term" tabindex="0" data-k="haftbar halten">haftbar</span>. Er möchte Geld für den Schaden. Wir prüfen: Wo ist der Schaden passiert? Davon hängt ab, wer <span class="term" tabindex="0" data-k="haften">haftet</span>. Auch die <span class="term" tabindex="0" data-k="Rechtsgrundlage">Rechtsgrundlage</span> hängt davon ab. <span class="term" tabindex="0" data-k="Haftung">Haftung</span> heißt nicht immer: Der ganze Schaden wird bezahlt.</p>
+<p>Fast alle Speditionen in Deutschland nutzen die gleichen Bedingungen. Das sind die <span class="term" tabindex="0" data-k="ADSp">ADSp</span>. ADSp heißt Allgemeine Deutsche Spediteurbedingungen. Die aktuelle Fassung ist von 2017. Die ADSp gelten, wenn sie im Vertrag stehen.</p>
+<div class="merke"><span class="merke-lbl">Merke <span lang="uk">/ Запам’ятай</span></span><p>Haftung heißt nicht: Der ganze Schaden wird bezahlt. Die Haftung ist meistens begrenzt.</p></div></section>
+      <section class="level" id="orig"><div class="hcard"><span class="tcode">1</span><h2 class="tname">Schäden und Haftung<small lang="uk">Шкода та відповідальність</small></h2><span class="ttags"><span class="tag">Güterschaden</span><span class="tag">ADSp</span></span></div>
+<p>Schäden gehören zum Speditionsgeschäft einfach dazu. Unsere Kunden übergeben uns Sendungen. Manchmal werden diese beschädigt, zerstört oder gehen verloren. Natürlich nicht alle, aber es kommt immer wieder vor. Dadurch entstehen verschiedene Arten von Schäden. Die offensichtlichen Schäden nennen wir <span class="term" tabindex="0" data-k="Güterschaden">Güterschäden</span>. Ein Güterschaden liegt vor, wenn Güter beschädigt oder zerstört wurden oder verloren gegangen sind.</p>
+<p>Im Falle eines Güterschadens werden wir in der Regel von unserem <span class="term" tabindex="0" data-k="Auftraggeber">Auftraggeber</span> <span class="term" tabindex="0" data-k="haftbar halten">haftbar gehalten</span>. Das heißt, er will seinen Schaden ersetzt haben. Wir müssen dann herausfinden, wo auf dem Transport der Schaden entstanden ist. Denn davon hängt ab, wer auf welcher <span class="term" tabindex="0" data-k="Rechtsgrundlage">Rechtsgrundlage</span> für den entstandenen Schaden <span class="term" tabindex="0" data-k="haften">haftet</span>. <span class="term" tabindex="0" data-k="Haftung">Haftung</span> bedeutet dabei nicht, dass unbedingt der komplette Schaden ersetzt wird.</p>
+<p>Fast alle Speditionen in Deutschland arbeiten auf Grundlage derselben Geschäftsbedingungen. Diese heißen <span class="term" tabindex="0" data-k="ADSp">Allgemeine Deutsche Spediteurbedingungen (ADSp)</span>. Die aktuelle Fassung sind die ADSp 2017. Die ADSp gelten, wenn sie im Vertrag vereinbart sind.</p>
+<div class="merke"><span class="merke-lbl">Merke <span lang="uk">/ Запам’ятай</span></span><p>Haftung heißt nicht, dass der ganze Schaden ersetzt wird. Meist ist die Haftung der Höhe nach begrenzt.</p></div></section>
+      <details>
+        <summary>Fachbegriffe in diesem Text (7) – Deutsch – Українська</summary>
+        <table><tr><td><b>ADSp</b><br><span class="art">die (Plural) · Allgemeine Deutsche Spediteurbedingungen</span></td><td lang="uk">Загальні умови німецьких експедиторів (ADSp)</td><td class="aud"><button class="say" data-say="ADSp" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="Загальні умови німецьких експедиторів (ADSp)" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr>
+<tr><td><b>Auftraggeber</b><br><span class="art">der, -</span></td><td lang="uk">замовник</td><td class="aud"><button class="say" data-say="Auftraggeber" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="замовник" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr>
+<tr><td><b>Güterschaden</b><br><span class="art">der, -schäden</span></td><td lang="uk">шкода, завдана вантажу</td><td class="aud"><button class="say" data-say="Güterschaden" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="шкода, завдана вантажу" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr>
+<tr><td><b>haftbar halten</b><br><span class="art">hielt haftbar, hat haftbar gehalten</span></td><td lang="uk">притягати до відповідальності</td><td class="aud"><button class="say" data-say="haftbar halten" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="притягати до відповідальності" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr>
+<tr><td><b>haften</b><br><span class="art">haftete, hat gehaftet</span></td><td lang="uk">нести відповідальність</td><td class="aud"><button class="say" data-say="haften" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="нести відповідальність" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr>
+<tr><td><b>Haftung</b><br><span class="art">die, -en</span></td><td lang="uk">відповідальність</td><td class="aud"><button class="say" data-say="Haftung" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="відповідальність" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr>
+<tr><td><b>Rechtsgrundlage</b><br><span class="art">die, -n</span></td><td lang="uk">правова основа</td><td class="aud"><button class="say" data-say="Rechtsgrundlage" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="правова основа" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr></table>
+      </details>
+    </main>
+    <div id="tip" role="tooltip"></div>
+    <script>
+    const GL = {"ADSp": {"art": "die (Plural) · Allgemeine Deutsche Spediteurbedingungen", "uk": "Загальні умови німецьких експедиторів (ADSp)"}, "Auftraggeber": {"art": "der, -", "uk": "замовник"}, "CMR": {"art": "das · Abkommen", "uk": "Конвенція CMR (про договір міжнародного автомобільного перевезення вантажів)"}, "Fracht": {"art": "die (hier: Entgelt für den Transport)", "uk": "плата за перевезення (фрахт)"}, "Frachtführer": {"art": "der, -", "uk": "перевізник"}, "Fuhrunternehmer": {"art": "der, -", "uk": "автоперевізник"}, "Güterschaden": {"art": "der, -schäden", "uk": "шкода, завдана вантажу"}, "Haag-Visby-Regeln": {"art": "die (Plural)", "uk": "Гаазько-Вісбійські правила"}, "haftbar halten": {"art": "hielt haftbar, hat haftbar gehalten", "uk": "притягати до відповідальності"}, "haften": {"art": "haftete, hat gehaftet", "uk": "нести відповідальність"}, "Haftung": {"art": "die, -en", "uk": "відповідальність"}, "Haftungsversicherung": {"art": "die, -en", "uk": "страхування відповідальності експедитора (перевізника)"}, "HGB": {"art": "das · Handelsgesetzbuch", "uk": "Торговий кодекс Німеччини (HGB)"}, "Inventurdifferenz": {"art": "die, -en", "uk": "інвентаризаційна розбіжність"}, "Konnossement": {"art": "das, -e · hier: NVOCC-B/L", "uk": "коносамент (NVOCC-B/L)"}, "Lieferfrist": {"art": "die, -en", "uk": "строк доставки"}, "Markierung": {"art": "die, -en", "uk": "маркування"}, "Montrealer Übereinkommen": {"art": "das · kurz: MÜ", "uk": "Монреальська конвенція"}, "NVOCC": {"art": "der, -s · Non-Vessel Operating Common Carrier", "uk": "морський перевізник без власних суден (NVOCC)"}, "Obhut": {"art": "die (nur Singular)", "uk": "відання (вантаж у віданні експедитора)"}, "Obhutshaftung": {"art": "die (nur Singular)", "uk": "відповідальність за вантаж у своєму віданні"}, "Packschuppen": {"art": "der, -", "uk": "пакгауз"}, "Packstück": {"art": "das, -e", "uk": "вантажне місце"}, "Rechtsgrundlage": {"art": "die, -n", "uk": "правова основа"}, "Reederei": {"art": "die, -en", "uk": "судноплавна компанія"}, "Regress": {"art": "der, -e", "uk": "регрес (регресна вимога)"}, "Schadenfall": {"art": "der, -fälle", "uk": "випадок заподіяння шкоди"}, "Schnittstellenkontrolle": {"art": "die, -n", "uk": "контроль у точці передачі вантажу"}, "Selbsteintritt": {"art": "der (nur Singular)", "uk": "виконання перевезення самим експедитором"}, "Sonderziehungsrecht": {"art": "das, -e · kurz: SZR", "uk": "спеціальне право запозичення (СПЗ)"}, "Verfrachter": {"art": "der, -", "uk": "морський перевізник (фрахтівник)"}, "verfügte Lagerung": {"art": "die (nur Singular)", "uk": "зберігання/складування за розпорядженням"}, "Verkehrshaftungsversicherung": {"art": "die, -en", "uk": "страхування відповідальності експедитора (перевізника)"}, "Verkehrsträger": {"art": "der, -", "uk": "вид транспорту"}, "Vermögensschaden": {"art": "der, -schäden", "uk": "майнова (фінансова) шкода"}, "Verschulden": {"art": "das (nur Singular)", "uk": "вина"}, "Verspätungsschaden": {"art": "der, -schäden", "uk": "шкода через прострочення доставки"}, "Vorlauf": {"art": "der, -läufe", "uk": "підвезення вантажу до порту (Vorlauf)"}, "Transportversicherung": {"art": "die, -en · auch: Warentransportversicherung", "uk": "страхування вантажу (транспортне страхування)"}, "Haftungslücke": {"art": "die, -n", "uk": "розрив між сумою відповідальності та вартістю вантажу"}};
+    const ub = document.querySelector('.uabtn');
+    if (ub) ub.addEventListener('click', () => { const on = ub.getAttribute('aria-pressed') !== 'true'; ub.setAttribute('aria-pressed', on); document.body.classList.toggle('show-ua', on); });
+    // Fassung umschalten
+    document.querySelectorAll('.levels button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.levels button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      document.querySelectorAll('section.level').forEach(s => s.classList.toggle('active', s.id === b.dataset.level));
+      hideTip(true);
+      window.scrollTo({top:0});
+    }));
+    // Sprachausgabe
+    let voices = [];
+    function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+    if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+    // Abkürzungen Buchstabe für Buchstabe sprechen (nur deutsche Stimme)
+const ABBR_WORDS = ['FIATA','IATA','ATLAS','REX','DIN','NATO','UNO'];
+function spellAbbr(t) {
+  return String(t).replace(/[A-Za-zÄÖÜäöüß\/]+/g, w => {
+    const L = w.replace(/\//g, '');
+    if (/^(Lkw|Pkw|Kfz)s?$/.test(L)) return L.replace(/s$/, '').toUpperCase().split('').join(' ') + (/s$/.test(L) ? 's' : '');
+    const up = (L.match(/[A-ZÄÖÜ]/g) || []).length, low = (L.match(/[a-zäöüß]/g) || []).length;
+    if (up >= 2 && low <= 1 && L.length <= 7 && !ABBR_WORDS.includes(L.toUpperCase())) return L.toUpperCase().split('').join(' ');
+    return w;
+  });
+}
+function say(text, lang) {
+      const msg = document.getElementById('voicemsg');
+      if (!window.speechSynthesis) { msg.textContent = 'Dieser Browser unterstützt keine Sprachausgabe.'; msg.style.display = 'block'; return; }
+      const code = lang === 'uk' ? 'uk' : 'de';
+      const v = voices.find(x => x.lang && x.lang.toLowerCase().startsWith(code));
+      if (!v && code === 'uk') {
+        msg.textContent = 'Auf diesem Gerät ist keine ukrainische Stimme installiert. / На цьому пристрої не встановлено українського голосу.';
+        msg.style.display = 'block'; return;
+      }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(code === 'de' ? spellAbbr(text) : text);
+      u.lang = code === 'uk' ? 'uk-UA' : 'de-DE';
+      if (v) u.voice = v;
+      u.rate = 0.9;
+      speechSynthesis.speak(u);
+    }
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-say]');
+      if (b) say(b.dataset.say, b.dataset.lang);
+    });
+    // Tooltip
+    const tip = document.getElementById('tip');
+    let pinned = null, hideTimer = null;
+    function showTip(el) {
+      clearTimeout(hideTimer);
+      const k = el.dataset.k, g = GL[k];
+      tip.innerHTML = '<div class="de">' + k + '</div><div class="art">' + g.art + '</div><div class="uk" lang="uk">' + g.uk + '</div>' +
+        '<button data-say="' + k + '" data-lang="de">DE ▶</button><button data-say="' + g.uk + '" data-lang="uk">UA ▶</button>';
+      tip.style.display = 'block';
+      const r = el.getBoundingClientRect();
+      let left = r.left + window.scrollX;
+      const maxLeft = window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 8;
+      tip.style.left = Math.max(8, Math.min(left, maxLeft)) + 'px';
+      tip.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    }
+    function hideTip(force) {
+      if (pinned && !force) return;
+      pinned = null;
+      tip.style.display = 'none';
+    }
+    document.querySelectorAll('section .term').forEach(el => {
+      el.addEventListener('mouseenter', () => { if (!pinned) showTip(el); });
+      el.addEventListener('mouseleave', () => { hideTimer = setTimeout(() => hideTip(false), 300); });
+      el.addEventListener('focus', () => showTip(el));
+      el.addEventListener('click', e => { e.stopPropagation(); pinned = el; showTip(el); });
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pinned = el; showTip(el); } });
+    });
+    tip.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+    tip.addEventListener('mouseleave', () => { hideTimer = setTimeout(() => hideTip(false), 300); });
+    document.addEventListener('click', e => { if (!e.target.closest('#tip') && !e.target.closest('.term')) hideTip(true); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(true); });
+    </script>
+    </body>
+    </html>
