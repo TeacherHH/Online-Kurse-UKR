@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs 0 · Modul 2 – Abschlusstest</title>
+<style>
+:root { --ink:#23272E; --navy:#23272E; --accent:#B83A2B; --soft:#F5F5F3; --line:#E6E6E3; --muted:#5B616B; --ok:#2E7D4F; --okbg:#E6F3EB; --bad:#A8580F; --badbg:#FCF1E4; }
+* { box-sizing:border-box; }
+body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color:var(--ink); line-height:1.5; font-size:18px; }
+main { max-width:820px; margin:0 auto; padding:24px 20px 60px; }
+.kicker { color:var(--muted); font-size:15px; }
+h1 { color:var(--navy); margin:4px 0 12px; font-size:30px; }
+.intro { background:var(--soft); border-radius:12px; padding:12px 16px; margin-bottom:20px; }
+.intro [lang=uk] { display:block; color:var(--muted); font-size:16px; }
+.q { background:var(--soft); border-radius:12px; padding:14px 18px; margin-bottom:14px; border:2px solid transparent; }
+.q.ok { border-color:var(--ok); background:var(--okbg); }
+.q.bad { border-color:var(--bad); background:var(--badbg); }
+.q h2 { font-size:18px; margin:0 0 4px; }
+.q .type { font-size:14px; color:var(--muted); margin-bottom:6px; }
+.q label { display:flex; gap:10px; align-items:flex-start; padding:6px 8px; border-radius:6px; cursor:pointer; background:#fff; margin-bottom:6px; }
+.q input { margin-top:5px; transform:scale(1.2); }
+.q label.correct { outline:2px solid var(--ok); }
+.why { display:none; font-size:15px; margin-top:6px; }
+.done .why { display:block; }
+button { font-family:inherit; font-size:17px; padding:10px 22px; border-radius:22px; border:0; cursor:pointer; }
+#submit { background:var(--navy); color:#fff; }
+#again { background:#fff; color:var(--navy); border:1px solid var(--line); display:none; margin-left:8px; }
+#result { display:none; border-radius:12px; padding:16px 20px; margin:20px 0; font-size:20px; }
+#result.pass { background:var(--okbg); border:2px solid var(--ok); }
+#result.fail { background:#FFF4E5; border:2px solid var(--accent); }
+#result [lang=uk] { display:block; font-size:16px; color:var(--muted); }
+#missing { color:var(--bad); font-size:16px; margin-left:10px; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="mglc-design-a">
+/* MGLC Design A (Dez. 2026) – Onboarding, alle Seiten */
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+button, select, input, textarea { font-family: inherit; }
+.brandbar { border-bottom:1px solid #E6E6E3; background:#fff; }
+.brandbar .inner { max-width:820px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.brandbar .logo { position:relative; width:30px; height:30px; flex:none; }
+.brandbar .logo i { position:absolute; display:block; }
+.brandbar .logo i:first-child { left:0; bottom:0; width:23px; height:23px; background:#B83A2B; border-radius:3px; }
+.brandbar .logo i:last-child { right:0; top:0; width:12px; height:12px; background:#5B616B; border-radius:2px; }
+.brandbar .name { display:flex; flex-direction:column; line-height:1.15; color:#23272E; }
+.brandbar .name b { font-size:16px; }
+.brandbar .name small { font-size:13px; color:#5B616B; }
+.kicker { color:#B83A2B !important; font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
+.merke, .merkbox { background:#F8E6E3; border:0; border-radius:12px; }
+.merke-lbl { background:#B83A2B; border-radius:999px; padding:2px 12px; }
+.check, #submit { border-radius:8px; min-height:44px; }
+#total { border-radius:16px; }
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="inner"><span class="logo" aria-hidden="true"><i></i><i></i></span><span class="name"><b>Onboarding Spedition</b><small>Kurs 0 · Grundlagen der Spedition</small></span></div></div>
+<main>
+  <div class="kicker">Kurs 0 · Modul 2 Incoterms</div>
+  <h1>Abschlusstest: Incoterms 2020</h1>
+  <div class="intro">16 Fragen. Bei manchen Fragen sind mehrere Antworten richtig, das steht dann über der Frage. Du hast bestanden, wenn du mindestens 12 Punkte erreichst (75 %).
+    <span lang="uk">16 запитань. У деяких запитаннях правильних відповідей кілька – це вказано над запитанням. Тест складено, якщо ти набереш щонайменше 12 балів (75 %).</span></div>
+  <div id="result"></div>
+  <form id="test"></form>
+  <p><button id="submit" type="button">Test abgeben</button><button id="again" type="button">Test wiederholen</button><span id="missing"></span></p>
+</main>
+<script>
+const Q = [{"t": "sc", "q": "Welche Organisation hat die Incoterms entwickelt?", "o": ["Welthandelsorganisation (WTO)", "International Chamber of Commerce (ICC)", "Europäische Kommission", "Internationaler Währungsfonds (IWF)"], "a": [1], "why": "Die Incoterms kommen von der ICC, der Internationalen Handelskammer in Paris."}, {"t": "sc", "q": "Wie viele Klauseln haben die Incoterms 2020?", "o": ["7", "9", "11", "13"], "a": [2], "why": "11 Klauseln: 4 Seeverkehrsklauseln und 7 Klauseln für alle Verkehrsträger."}, {"t": "sc", "q": "Was bedeutet „Collect-Term“?", "o": ["Der Verkäufer zahlt den Haupttransport.", "Der Käufer zahlt den Haupttransport.", "Die Transportkosten werden geteilt.", "Der Spediteur zahlt den Haupttransport."], "a": [1], "why": "Collect: Der Käufer zahlt den Haupttransport (E- und F-Terms)."}, {"t": "sc", "q": "Wie nennt man einen Incoterm, bei dem Kosten- und Gefahrenübergang am selben Ort liegen?", "o": ["Ein-Punkt-Klausel", "Zwei-Punkt-Klausel", "Prepaid-Term", "Frei-Haus-Klausel"], "a": [0], "why": "Ein Ort für Gefahr und Kosten = Ein-Punkt-Klausel."}, {"t": "sc", "q": "Wo gehen Gefahr und Kosten bei FOB über?", "o": ["an der Längsseite des Schiffs", "an Bord des Schiffs im Verschiffungshafen", "beim Entladen im Bestimmungshafen", "im Lager des Verkäufers"], "a": [1], "why": "FOB = Free on Board: beim ersten sicheren Absetzen an Bord im Verschiffungshafen."}, {"t": "sc", "q": "Wo geht die Gefahr bei CPT über?", "o": ["bei Übergabe an den ersten Frachtführer", "im Bestimmungshafen", "beim Empfänger", "nach Abschluss der Transportversicherung"], "a": [0], "why": "Bei CPT geht die Gefahr schon im Versandland über, die Kosten trägt der Verkäufer bis zum benannten Ort."}, {"t": "sc", "q": "Welcher Unterschied besteht zwischen CFR und CIF?", "o": ["CIF gilt für alle Verkehrsträger, CFR nur für See.", "Bei CIF schließt der Verkäufer zusätzlich eine Transportversicherung ab.", "Bei CFR zahlt der Käufer die Fracht.", "Es gibt keinen Unterschied."], "a": [1], "why": "CIF = CFR plus Seetransportversicherung für den Käufer."}, {"t": "sc", "q": "Bei welchem Incoterm muss der Verkäufer am Bestimmungsort entladen?", "o": ["DAP", "DPU", "DDP", "CIP"], "a": [1], "why": "DPU = Delivered at Place Unloaded. Er ist der einzige Incoterm mit Entladung durch den Verkäufer."}, {"t": "sc", "q": "Welcher Incoterm ist die Maximalverpflichtung des Verkäufers?", "o": ["EXW", "FCA", "CIF", "DDP"], "a": [3], "why": "Bei DDP verzollt der Verkäufer sogar die Einfuhr und zahlt die Einfuhrabgaben."}, {"t": "mc", "q": "Welche Klauseln sind reine Seeverkehrsklauseln?", "o": ["FOB", "EXW", "CIF", "CFR", "CPT", "FAS"], "a": [0, 2, 3, 5], "why": "Die vier Seeverkehrsklauseln: FAS, FOB, CFR und CIF."}, {"t": "mc", "q": "Was regeln die Incoterms?", "o": ["den Kostenübergang", "den Eigentumsübergang", "den Gefahrenübergang", "den Dispositionsübergang"], "a": [0, 2, 3], "why": "Kosten, Gefahr und Disposition. Eigentum und Kaufpreis regeln sie nicht."}, {"t": "mc", "q": "Was gilt für alle C-Terms?", "o": ["Sie sind Prepaid-Terms.", "Sie sind Ein-Punkt-Klauseln.", "Sie sind Zwei-Punkt-Klauseln.", "Der Verkäufer erledigt die Ausfuhrzollabfertigung."], "a": [0, 2, 3], "why": "C-Terms: Prepaid, Zwei-Punkt-Klauseln, Ausfuhr durch den Verkäufer."}, {"t": "tf", "q": "Bei EXW muss der Käufer die Ausfuhrzollabfertigung erledigen.", "a": [0], "why": "EXW ist der einzige Incoterm, bei dem der Käufer die Ausfuhr macht. In der Praxis übernimmt das oft trotzdem der Verkäufer."}, {"t": "tf", "q": "FCA kann man nur im Seeverkehr verwenden.", "a": [1], "why": "FCA passt für alle Verkehrsträger."}, {"t": "tf", "q": "Bei DAP trägt der Verkäufer das Risiko bis zum benannten Ort.", "a": [0], "why": "Gefahr und Kosten gehen bei der Bereitstellung am benannten Ort über, unentladen."}, {"t": "tf", "q": "Die Incoterms regeln die Zahlung des Kaufpreises.", "a": [1], "why": "Kaufpreis und Eigentumsübergang regeln die Incoterms nicht."}];
+const PASS = Math.ceil(Q.length * 0.75);
+const TYPES = { sc: 'Eine Antwort ist richtig. · Одна правильна відповідь.', mc: 'Mehrere Antworten sind richtig. · Кілька правильних відповідей.', tf: 'Richtig oder falsch? · Правильно чи неправильно?' };
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let order = [];
+function render() {
+  const f = document.getElementById('test'); f.innerHTML = '';
+  order = shuffle(Q.map((_, i) => i));
+  order.forEach((qi, n) => {
+    const q = Q[qi];
+    const opts = q.t === 'tf' ? ['richtig', 'falsch'] : q.o;
+    const kind = q.t === 'mc' ? 'checkbox' : 'radio';
+    const d = document.createElement('div'); d.className = 'q'; d.dataset.qi = qi;
+    let h = '<div class="type">' + TYPES[q.t] + '</div><h2>' + (n + 1) + '. ' + esc(q.q) + '</h2>';
+    opts.forEach((o, oi) => { h += '<label data-oi="' + oi + '"><input type="' + kind + '" name="q' + qi + '" value="' + oi + '"><span>' + esc(o) + '</span></label>'; });
+    h += '<div class="why">' + esc(q.why) + '</div>';
+    d.innerHTML = h; f.append(d);
+  });
+}
+function submit() {
+  const blocks = [...document.querySelectorAll('.q')];
+  const open = blocks.filter(b => !b.querySelector('input:checked')).length;
+  const miss = document.getElementById('missing');
+  if (open && !miss.dataset.warned) { miss.textContent = open + ' Frage(n) noch offen. Nochmal klicken, um trotzdem abzugeben.'; miss.dataset.warned = '1'; return; }
+  miss.textContent = '';
+  let pts = 0;
+  blocks.forEach(b => {
+    const q = Q[+b.dataset.qi];
+    const sel = [...b.querySelectorAll('input:checked')].map(i => +i.value).sort().join(',');
+    const ok = sel === q.a.slice().sort().join(',');
+    if (ok) pts++;
+    b.classList.add(ok ? 'ok' : 'bad', 'done');
+    b.querySelectorAll('label').forEach(l => { if (q.a.includes(+l.dataset.oi)) l.classList.add('correct'); });
+    b.querySelectorAll('input').forEach(i => i.disabled = true);
+  });
+  const r = document.getElementById('result');
+  const pass = pts >= PASS;
+  r.className = pass ? 'pass' : 'fail';
+  r.innerHTML = '<b>' + pts + ' von ' + Q.length + ' Punkten.</b> ' + (pass ? 'Bestanden – sehr gut!' : 'Noch nicht bestanden. Lies den Lerntext noch einmal und versuche es wieder.') +
+    '<span lang="uk">' + pts + ' з ' + Q.length + ' балів. ' + (pass ? 'Тест складено – дуже добре!' : 'Тест ще не складено. Перечитай навчальний текст і спробуй ще раз.') + '</span>';
+  r.style.display = 'block';
+  document.getElementById('submit').style.display = 'none';
+  document.getElementById('again').style.display = 'inline-block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.getElementById('submit').onclick = submit;
+document.getElementById('again').onclick = () => {
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('submit').style.display = 'inline-block';
+  document.getElementById('again').style.display = 'none';
+  delete document.getElementById('missing').dataset.warned;
+  render(); window.scrollTo({ top: 0 });
+};
+render();
+</script>
+</body>
+</html>
