@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs 0 · Modul 1 – Vokabeltrainer</title>
+<style>
+  :root { --navy:#23272E; --orange:#B83A2B; --light:#F5F5F3; --ink:#23272E; --green:#2E7D4F; --red:#C0392B; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color:var(--ink); background:#fff; }
+  header { background:var(--navy); color:#fff; padding:18px 20px 14px; }
+  .kicker { font-size:14px; opacity:.85; letter-spacing:.02em; }
+  h1 { margin:4px 0 0; font-size:26px; }
+  .wrap { max-width:720px; margin:0 auto; padding:16px 16px 40px; }
+  .hint { background:var(--light); border-left:4px solid var(--navy); padding:10px 14px; border-radius:6px; font-size:15px; line-height:1.45; }
+  .hint [lang=uk] { display:block; color:#5B616B; margin-top:4px; }
+  .bar { display:grid; grid-template-columns:auto 1fr; gap:8px 12px; align-items:center; margin:16px 0 10px; }
+  .bar .lbl { font-weight:bold; font-size:15px; white-space:nowrap; }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; }
+  .opt { border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:18px; padding:6px 14px; font-size:15px; cursor:pointer; font-family:inherit; }
+  .opt.on { background:var(--orange); border-color:var(--orange); color:#fff; }
+  @media (max-width:560px) { .bar { grid-template-columns:1fr; } }
+  .stats { display:flex; gap:10px; flex-wrap:wrap; font-size:15px; margin:6px 0 14px; }
+  .pill { padding:4px 12px; border-radius:14px; background:var(--light); }
+  .pill.g { background:#E6F3EB; color:var(--green); } .pill.r { background:#F9E4E1; color:var(--red); }
+  .scene { perspective:1200px; height:260px; margin:6px 0 14px; cursor:pointer; }
+  .card { position:relative; width:100%; height:100%; transition:transform .45s; transform-style:preserve-3d; }
+  .card.flipped { transform:rotateY(180deg); }
+  .face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:14px;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px;
+          box-shadow:0 2px 10px rgba(31,58,95,.18); border:2px solid var(--navy); background:#fff; }
+  .face.back { transform:rotateY(180deg); background:var(--light); }
+  .big { font-size:32px; font-weight:bold; color:var(--navy); line-height:1.2; }
+  .small { font-size:16px; color:#5B616B; margin-top:10px; }
+  .tag { position:absolute; top:10px; left:14px; font-size:13px; color:#5B616B; }
+  .flipnote { position:absolute; bottom:10px; font-size:13px; color:#8A99A8; }
+  .say { margin-top:14px; border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:16px; padding:4px 12px; font-size:14px; cursor:pointer; font-family:inherit; }
+  .rate { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .rate button { border:none; border-radius:12px; padding:14px 10px; font-size:18px; color:#fff; cursor:pointer; font-family:inherit; line-height:1.25; }
+  .rate button small { display:block; font-size:13px; opacity:.9; }
+  .rate .no { background:var(--red); } .rate .yes { background:var(--green); }
+  .rate button:disabled { opacity:.35; cursor:default; }
+  .foot { margin-top:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:14px; color:#5B616B; }
+  .reset { border:1px solid #A0AEBB; background:#fff; border-radius:16px; padding:5px 12px; cursor:pointer; font-family:inherit; color:#5B616B; }
+  #voicemsg { display:none; margin-top:10px; font-size:14px; color:var(--red); }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="mglc-design-a">
+/* MGLC Design A (Dez. 2026) – Onboarding, alle Seiten */
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+button, select, input, textarea { font-family: inherit; }
+.brandbar { border-bottom:1px solid #E6E6E3; background:#fff; }
+.brandbar .inner { max-width:820px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.brandbar .logo { position:relative; width:30px; height:30px; flex:none; }
+.brandbar .logo i { position:absolute; display:block; }
+.brandbar .logo i:first-child { left:0; bottom:0; width:23px; height:23px; background:#B83A2B; border-radius:3px; }
+.brandbar .logo i:last-child { right:0; top:0; width:12px; height:12px; background:#5B616B; border-radius:2px; }
+.brandbar .name { display:flex; flex-direction:column; line-height:1.15; color:#23272E; }
+.brandbar .name b { font-size:16px; }
+.brandbar .name small { font-size:13px; color:#5B616B; }
+.kicker { color:#B83A2B !important; font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
+.merke, .merkbox { background:#F8E6E3; border:0; border-radius:12px; }
+.merke-lbl { background:#B83A2B; border-radius:999px; padding:2px 12px; }
+.check, #submit { border-radius:8px; min-height:44px; }
+#total { border-radius:16px; }
+header { background:#F5F5F3 !important; color:#23272E !important; border-bottom:1px solid #E6E6E3; }
+header h1 { color:#23272E !important; }
+header { padding-left:max(20px, calc((100% - 780px) / 2)) !important; padding-right:max(20px, calc((100% - 780px) / 2)) !important; }
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="inner"><span class="logo" aria-hidden="true"><i></i><i></i></span><span class="name"><b>Onboarding Spedition</b><small>Kurs 0 · Grundlagen der Spedition</small></span></div></div>
+<header><div class="kicker">Kurs 0 · Modul 1</div><h1>Vokabeltrainer · Тренажер слів</h1></header>
+<div class="wrap">
+  <div class="hint">Klicke auf die Karte, um sie umzudrehen. Dann bewerte dich: <b>grün</b> = kann ich, <b>rot</b> = kann ich noch nicht. Rote Karten kommen oft wieder, grüne nur noch selten.
+    <span lang="uk">Натисни на картку, щоб перевернути її. Потім оціни себе: <b>зелений</b> – знаю, <b>червоний</b> – ще не знаю. Червоні картки повторюються часто, зелені – рідко.</span></div>
+
+  <div class="bar">
+    <span class="lbl">Vorderseite / Лицьова сторона:</span>
+    <div class="btns" id="dir">
+      <button class="opt on" data-d="de">Deutsch</button>
+      <button class="opt" data-d="uk">Українська</button>
+    </div>
+    <span class="lbl" id="modlbl">Module / Модулі:</span>
+    <div class="btns" id="mods"></div>
+  </div>
+
+  <div class="stats">
+    <span class="pill" id="sNew"></span><span class="pill r" id="sRed"></span><span class="pill g" id="sGreen"></span>
+  </div>
+
+  <div class="scene" id="scene" title="umdrehen / перевернути">
+    <div class="card" id="card">
+      <div class="face front" id="front"></div>
+      <div class="face back" id="back"></div>
+    </div>
+  </div>
+
+  <div class="rate">
+    <button class="no" id="no" disabled>👎 Kann ich noch nicht<small lang="uk">Ще не знаю</small></button>
+    <button class="yes" id="yes" disabled>👍 Kann ich<small lang="uk">Знаю</small></button>
+  </div>
+  <div id="voicemsg"></div>
+
+  <div class="foot">
+    <span id="count"></span>
+    <button class="reset" id="reset">Fortschritt zurücksetzen · Скинути прогрес</button>
+  </div>
+</div>
+<script>
+const CARDS = [{"id": "1:Absender", "m": "1", "de": "der Absender", "info": "der, -", "uk": "відправник (вантажу)", "say": "der Absender", "sayuk": "відправник"}, {"id": "1:Agent", "m": "1", "de": "der Agent", "info": "der, -en", "uk": "агент (партнер-експедитор у країні імпорту)", "say": "der Agent", "sayuk": "агент"}, {"id": "1:Air Waybill", "m": "1", "de": "der Air Waybill", "info": "der, -s · Abk. AWB", "uk": "авіавантажна накладна", "say": "der Air Waybill", "sayuk": "авіавантажна накладна"}, {"id": "1:Airline", "m": "1", "de": "die Airline", "info": "die, -s", "uk": "авіакомпанія", "say": "die Airline", "sayuk": "авіакомпанія"}, {"id": "1:Auftraggeber", "m": "1", "de": "der Auftraggeber", "info": "der, -", "uk": "замовник", "say": "der Auftraggeber", "sayuk": "замовник"}, {"id": "1:Ausfuhr", "m": "1", "de": "die Ausfuhr", "info": "die, -en", "uk": "експорт; вивезення", "say": "die Ausfuhr", "sayuk": "експорт; вивезення"}, {"id": "1:Bill of Lading", "m": "1", "de": "das Bill of Lading", "info": "das, -s · Abk. B/L", "uk": "коносамент", "say": "das Bill of Lading", "sayuk": "коносамент"}, {"id": "1:Carrier", "m": "1", "de": "der Carrier", "info": "der, -", "uk": "перевізник", "say": "der Carrier", "sayuk": "перевізник"}, {"id": "1:CMR-Frachtbrief", "m": "1", "de": "der CMR-Frachtbrief", "info": "der, -e", "uk": "міжнародна товарно-транспортна накладна CMR", "say": "der CMR-Frachtbrief", "sayuk": "міжнародна товарно-транспортна накладна CMR"}, {"id": "1:Drittstaat", "m": "1", "de": "der Drittstaat", "info": "der, -en", "uk": "третя країна", "say": "der Drittstaat", "sayuk": "третя країна"}, {"id": "1:Einfuhr", "m": "1", "de": "die Einfuhr", "info": "die, -en", "uk": "імпорт; ввезення", "say": "die Einfuhr", "sayuk": "імпорт; ввезення"}, {"id": "1:Empfänger", "m": "1", "de": "der Empfänger", "info": "der, -", "uk": "вантажоодержувач", "say": "der Empfänger", "sayuk": "вантажоодержувач"}, {"id": "1:Export", "m": "1", "de": "der Export", "info": "der, -e", "uk": "експорт", "say": "der Export", "sayuk": "експорт"}, {"id": "1:Exporteur", "m": "1", "de": "der Exporteur", "info": "der, -e", "uk": "експортер", "say": "der Exporteur", "sayuk": "експортер"}, {"id": "1:Fracht", "m": "1", "de": "die Fracht", "info": "die, -en", "uk": "вантаж", "say": "die Fracht", "sayuk": "вантаж"}, {"id": "1:Frachtführer", "m": "1", "de": "der Frachtführer", "info": "der, -", "uk": "перевізник", "say": "der Frachtführer", "sayuk": "перевізник"}, {"id": "1:Frachtvertrag", "m": "1", "de": "der Frachtvertrag", "info": "der, -verträge", "uk": "договір перевезення вантажу", "say": "der Frachtvertrag", "sayuk": "договір перевезення вантажу"}, {"id": "1:Fuhrunternehmer", "m": "1", "de": "der Fuhrunternehmer", "info": "der, -", "uk": "автоперевізник", "say": "der Fuhrunternehmer", "sayuk": "автоперевізник"}, {"id": "1:Güter", "m": "1", "de": "das Güter", "info": "das Gut, die Güter (meist Plural)", "uk": "вантажі", "say": "das Güter", "sayuk": "вантажі"}, {"id": "1:Güterverkehr", "m": "1", "de": "der Güterverkehr", "info": "der (nur Singular)", "uk": "вантажні перевезення", "say": "der Güterverkehr", "sayuk": "вантажні перевезення"}, {"id": "1:Handelsrechnung", "m": "1", "de": "die Handelsrechnung", "info": "die, -en", "uk": "комерційний рахунок (інвойс)", "say": "die Handelsrechnung", "sayuk": "комерційний рахунок"}, {"id": "1:Import", "m": "1", "de": "der Import", "info": "der, -e", "uk": "імпорт", "say": "der Import", "sayuk": "імпорт"}, {"id": "1:Importabfertigung", "m": "1", "de": "die Importabfertigung", "info": "die, -en", "uk": "імпортне митне оформлення", "say": "die Importabfertigung", "sayuk": "імпортне митне оформлення"}, {"id": "1:Importeur", "m": "1", "de": "der Importeur", "info": "der, -e", "uk": "імпортер", "say": "der Importeur", "sayuk": "імпортер"}, {"id": "1:internationaler Transport", "m": "1", "de": "der internationaler Transport", "info": "der, -e", "uk": "міжнародне перевезення", "say": "der internationaler Transport", "sayuk": "міжнародне перевезення"}, {"id": "1:Käufer", "m": "1", "de": "der Käufer", "info": "der, -", "uk": "покупець", "say": "der Käufer", "sayuk": "покупець"}, {"id": "1:Kaufvertrag", "m": "1", "de": "der Kaufvertrag", "info": "der, -verträge", "uk": "договір купівлі-продажу", "say": "der Kaufvertrag", "sayuk": "договір купівлі-продажу"}, {"id": "1:Ladung", "m": "1", "de": "die Ladung", "info": "die, -en", "uk": "вантаж", "say": "die Ladung", "sayuk": "вантаж"}, {"id": "1:Lager", "m": "1", "de": "das Lager", "info": "das, - / Läger", "uk": "склад", "say": "das Lager", "sayuk": "склад"}, {"id": "1:Lagerung", "m": "1", "de": "die Lagerung", "info": "die, -en", "uk": "складування; зберігання", "say": "die Lagerung", "sayuk": "складування; зберігання"}, {"id": "1:Logistik", "m": "1", "de": "die Logistik", "info": "die (nur Singular)", "uk": "логістика", "say": "die Logistik", "sayuk": "логістика"}, {"id": "1:nationaler Transport", "m": "1", "de": "der nationaler Transport", "info": "der, -e", "uk": "внутрішнє перевезення", "say": "der nationaler Transport", "sayuk": "внутрішнє перевезення"}, {"id": "1:Niederlassung", "m": "1", "de": "die Niederlassung", "info": "die, -en", "uk": "філія", "say": "die Niederlassung", "sayuk": "філія"}, {"id": "1:Packliste", "m": "1", "de": "die Packliste", "info": "die, -n", "uk": "пакувальний лист", "say": "die Packliste", "sayuk": "пакувальний лист"}, {"id": "1:Packstück", "m": "1", "de": "das Packstück", "info": "das, -e", "uk": "вантажне місце", "say": "das Packstück", "sayuk": "вантажне місце"}, {"id": "1:Reederei", "m": "1", "de": "die Reederei", "info": "die, -en", "uk": "судноплавна компанія", "say": "die Reederei", "sayuk": "судноплавна компанія"}, {"id": "1:Selbsteintritt", "m": "1", "de": "der Selbsteintritt", "info": "der (nur Singular)", "uk": "виконання перевезення самим експедитором", "say": "der Selbsteintritt", "sayuk": "виконання перевезення самим експедитором"}, {"id": "1:Sendung", "m": "1", "de": "die Sendung", "info": "die, -en", "uk": "вантажне відправлення; партія вантажу", "say": "die Sendung", "sayuk": "вантажне відправлення; партія вантажу"}, {"id": "1:Spediteur", "m": "1", "de": "der Spediteur", "info": "der, -e", "uk": "експедитор", "say": "der Spediteur", "sayuk": "експедитор"}, {"id": "1:Spedition", "m": "1", "de": "die Spedition", "info": "die, -en", "uk": "експедиторська компанія; транспортне експедирування", "say": "die Spedition", "sayuk": "експедиторська компанія; транспортне експедирування"}, {"id": "1:Speditionsvertrag", "m": "1", "de": "der Speditionsvertrag", "info": "der, -verträge", "uk": "договір транспортного експедирування", "say": "der Speditionsvertrag", "sayuk": "договір транспортного експедирування"}, {"id": "1:Transport", "m": "1", "de": "der Transport", "info": "der, -e", "uk": "перевезення; транспортування", "say": "der Transport", "sayuk": "перевезення; транспортування"}, {"id": "1:TUL-Logistik", "m": "1", "de": "die TUL-Logistik", "info": "die (nur Singular)", "uk": "TUL-логістика (транспортування, перевантаження та складування)", "say": "die TUL-Logistik", "sayuk": "TUL-логістика"}, {"id": "1:Umschlag", "m": "1", "de": "der Umschlag", "info": "der (nur Singular)", "uk": "перевантаження", "say": "der Umschlag", "sayuk": "перевантаження"}, {"id": "1:Umschlagsunternehmen", "m": "1", "de": "das Umschlagsunternehmen", "info": "das, -", "uk": "компанія з перевантаження (вантажів)", "say": "das Umschlagsunternehmen", "sayuk": "компанія з перевантаження"}, {"id": "1:Verkehrsmittel", "m": "1", "de": "das Verkehrsmittel", "info": "das, -", "uk": "транспортний засіб", "say": "das Verkehrsmittel", "sayuk": "транспортний засіб"}, {"id": "1:Verkehrsträger", "m": "1", "de": "der Verkehrsträger", "info": "der, -", "uk": "вид транспорту", "say": "der Verkehrsträger", "sayuk": "вид транспорту"}, {"id": "1:Verkäufer", "m": "1", "de": "der Verkäufer", "info": "der, -", "uk": "продавець", "say": "der Verkäufer", "sayuk": "продавець"}, {"id": "1:Versender", "m": "1", "de": "der Versender", "info": "der, -", "uk": "вантажовідправник", "say": "der Versender", "sayuk": "вантажовідправник"}, {"id": "1:Vertragspartei", "m": "1", "de": "die Vertragspartei", "info": "die, -en", "uk": "сторона договору", "say": "die Vertragspartei", "sayuk": "сторона договору"}, {"id": "1:Ware", "m": "1", "de": "die Ware", "info": "die, -n", "uk": "товар", "say": "die Ware", "sayuk": "товар"}, {"id": "1:Zollabfertigung", "m": "1", "de": "die Zollabfertigung", "info": "die, -en", "uk": "митне оформлення", "say": "die Zollabfertigung", "sayuk": "митне оформлення"}, {"id": "1:Zollbehörde", "m": "1", "de": "die Zollbehörde", "info": "die, -n", "uk": "митний орган; митниця", "say": "die Zollbehörde", "sayuk": "митний орган; митниця"}, {"id": "1:Zollgebiet", "m": "1", "de": "das Zollgebiet", "info": "das, -e", "uk": "митна територія", "say": "das Zollgebiet", "sayuk": "митна територія"}, {"id": "1:Zollunion", "m": "1", "de": "die Zollunion", "info": "die, -en", "uk": "митний союз", "say": "die Zollunion", "sayuk": "митний союз"}, {"id": "1:Zustellung", "m": "1", "de": "die Zustellung", "info": "die, -en", "uk": "доставка (вантажоодержувачу)", "say": "die Zustellung", "sayuk": "доставка"}];
+const MODS = {"1": "Modul 1 · Einführung"};
+const KEY = 'k0-vokabeltrainer-v1';
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { st = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+let dir = 'de', active = new Set(Object.keys(MODS)), cur = null, last = [];
+
+// Module chips
+const modBox = document.getElementById('mods');
+if (Object.keys(MODS).length < 2) { modBox.style.display = 'none'; document.getElementById('modlbl').style.display = 'none'; }
+for (const [m, name] of Object.entries(MODS)) {
+  const b = document.createElement('button'); b.className = 'opt on'; b.textContent = name; b.dataset.m = m;
+  b.onclick = () => {
+    if (active.has(m) && active.size === 1) return;
+    active.has(m) ? active.delete(m) : active.add(m); b.classList.toggle('on'); next();
+  };
+  modBox.appendChild(b);
+}
+document.getElementById('dir').onclick = e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  dir = b.dataset.d; document.querySelectorAll('#dir .opt').forEach(x => x.classList.toggle('on', x === b)); show(cur);
+};
+
+function pool() { return CARDS.filter(c => active.has(c.m)); }
+function weight(c) { const s = st[c.id]; return s === 'r' ? 6 : (s === 'g' ? 1 : 4); }
+function pick() {
+  const p = pool(); if (!p.length) return null;
+  let cand = p.filter(c => !last.includes(c.id)); if (!cand.length) cand = p;
+  let sum = cand.reduce((a, c) => a + weight(c), 0), r = Math.random() * sum;
+  for (const c of cand) { r -= weight(c); if (r <= 0) return c; }
+  return cand[cand.length - 1];
+}
+function esc(t) { return t.replace(/[&<>"]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s])); }
+function deFace(c) { return '<span class="tag">Deutsch</span><div class="big">' + esc(c.de) + '</div><div class="small">' + esc(c.info) + '</div>' +
+  '<button class="say" data-say="' + esc(c.say) + '" data-lang="de">DE ▶</button>'; }
+function ukFace(c) { return '<span class="tag">Українська</span><div class="big" lang="uk" style="font-size:28px">' + esc(c.uk) + '</div>' +
+  '<button class="say" data-say="' + esc(c.sayuk) + '" data-lang="uk">UA ▶</button>'; }
+function show(c) {
+  if (!c) return;
+  const card = document.getElementById('card');
+  card.classList.remove('flipped');
+  const f = dir === 'de' ? deFace(c) : ukFace(c), b = dir === 'de' ? ukFace(c) : deFace(c);
+  document.getElementById('front').innerHTML = f + '<span class="flipnote">klicken zum Umdrehen · натисни, щоб перевернути</span>';
+  document.getElementById('back').innerHTML = b;
+  document.getElementById('yes').disabled = document.getElementById('no').disabled = true;
+}
+function stats() {
+  const p = pool(); let n = 0, r = 0, g = 0;
+  p.forEach(c => { const s = st[c.id]; s === 'g' ? g++ : s === 'r' ? r++ : n++; });
+  document.getElementById('sNew').textContent = 'neu / нові: ' + n;
+  document.getElementById('sRed').textContent = '👎 ' + r;
+  document.getElementById('sGreen').textContent = '👍 ' + g;
+  document.getElementById('count').textContent = p.length + ' Karten · карток';
+}
+function next() { cur = pick(); if (cur) { last.push(cur.id); if (last.length > 3) last.shift(); } show(cur); stats(); }
+document.getElementById('scene').onclick = e => {
+  if (e.target.closest('.say')) return;
+  document.getElementById('card').classList.toggle('flipped');
+  document.getElementById('yes').disabled = document.getElementById('no').disabled = false;
+};
+document.getElementById('yes').onclick = () => { st[cur.id] = 'g'; save(); next(); };
+document.getElementById('no').onclick = () => { st[cur.id] = 'r'; save(); next(); };
+document.getElementById('reset').onclick = () => { pool().forEach(c => delete st[c.id]); save(); next(); };
+
+// Sprachausgabe
+let voices = [];
+function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function say(text, lang) {
+  const msg = document.getElementById('voicemsg');
+  if (!window.speechSynthesis) { msg.textContent = 'Dieser Browser unterstützt keine Sprachausgabe. / Цей браузер не підтримує озвучення.'; msg.style.display = 'block'; return; }
+  const code = lang === 'uk' ? 'uk' : 'de';
+  const v = voices.find(x => x.lang && x.lang.toLowerCase().startsWith(code));
+  if (!v && code === 'uk') { msg.textContent = 'Auf diesem Gerät ist keine ukrainische Stimme installiert. / На цьому пристрої не встановлено українського голосу.'; msg.style.display = 'block'; return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = code === 'uk' ? 'uk-UA' : 'de-DE'; if (v) u.voice = v; u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); say(b.dataset.say, b.dataset.lang); } });
+next();
+</script>
+</body>
+</html>
