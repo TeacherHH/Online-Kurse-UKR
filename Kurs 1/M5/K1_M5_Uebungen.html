@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs 1 · Modul 5 – Übungen</title>
+<style>
+:root { --ink:#23272E; --navy:#23272E; --accent:#B83A2B; --soft:#F5F5F3; --line:#E6E6E3; --muted:#5B616B; --ok:#2E7D4F; --okbg:#E6F3EB; --bad:#A8580F; --badbg:#FCF1E4; }
+* { box-sizing:border-box; }
+body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color:var(--ink); line-height:1.5; font-size:18px; }
+header, main { max-width:860px; margin:0 auto; padding:0 20px; }
+header { padding-top:24px; }
+.kicker { color:var(--muted); font-size:15px; }
+h1 { color:var(--navy); margin:4px 0 16px; font-size:30px; }
+.card { background:var(--soft); border-radius:14px; padding:18px 20px; margin:0 0 24px; }
+.card h2 { margin:0 0 6px; color:var(--navy); font-size:22px; }
+.instr { margin:0 0 14px; }
+.instr [lang=uk] { display:block; color:var(--muted); font-size:16px; }
+.row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:8px 10px; border-radius:8px; background:#fff; margin-bottom:8px; border:2px solid transparent; }
+.row .q { flex:1 1 260px; }
+.row.ok { border-color:var(--ok); background:var(--okbg); }
+.row.bad { border-color:var(--bad); background:var(--badbg); }
+.why { flex-basis:100%; font-size:15px; color:var(--ink); display:none; }
+.row.checked .why { display:block; }
+select { font-family:inherit; font-size:17px; padding:4px 8px; border-radius:6px; border:1px solid var(--line); background:#fff; max-width:100%; }
+.opts { display:flex; gap:6px; flex-wrap:wrap; }
+.opt, .mbtn { font-family:inherit; font-size:16px; padding:6px 14px; border-radius:18px; border:2px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer; }
+.opt[aria-pressed=true] { background:var(--navy); color:#fff; }
+.gapsel { margin:0 4px; }
+.match { display:grid; grid-template-columns:1fr 1fr; gap:10px 20px; }
+.match .col { display:flex; flex-direction:column; gap:8px; }
+.mbtn { text-align:left; border-radius:8px; }
+.mbtn.sel { background:var(--accent); border-color:var(--accent); color:#fff; }
+.mbtn.done { border-color:var(--ok); background:var(--okbg); color:var(--ok); cursor:default; }
+.mbtn.wrong { border-color:var(--bad); background:var(--badbg); }
+.actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+.actions button { font-family:inherit; font-size:16px; padding:8px 18px; border-radius:20px; cursor:pointer; border:0; }
+.check { background:var(--navy); color:#fff; }
+.solve, .reset { background:#fff; color:var(--navy); border:1px solid var(--line) !important; }
+.score { font-weight:700; }
+#total { background:var(--navy); color:#fff; border-radius:14px; padding:16px 20px; margin-bottom:40px; font-size:20px; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="mglc-design-a">
+/* MGLC Design A (Dez. 2026) – Onboarding, alle Seiten */
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+button, select, input, textarea { font-family: inherit; }
+.brandbar { border-bottom:1px solid #E6E6E3; background:#fff; }
+.brandbar .inner { max-width:820px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.brandbar .logo { position:relative; width:30px; height:30px; flex:none; }
+.brandbar .logo i { position:absolute; display:block; }
+.brandbar .logo i:first-child { left:0; bottom:0; width:23px; height:23px; background:#B83A2B; border-radius:3px; }
+.brandbar .logo i:last-child { right:0; top:0; width:12px; height:12px; background:#5B616B; border-radius:2px; }
+.brandbar .name { display:flex; flex-direction:column; line-height:1.15; color:#23272E; }
+.brandbar .name b { font-size:16px; }
+.brandbar .name small { font-size:13px; color:#5B616B; }
+.kicker { color:#B83A2B !important; font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
+.merke, .merkbox { background:#F8E6E3; border:0; border-radius:12px; }
+.merke-lbl { background:#B83A2B; border-radius:999px; padding:2px 12px; }
+.check, #submit { border-radius:8px; min-height:44px; }
+#total { border-radius:16px; }
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="inner"><span class="logo" aria-hidden="true"><i></i><i></i></span><span class="name"><b>Onboarding Spedition</b><small>Kurs 1 · Landverkehr</small></span></div></div>
+<header>
+  <div class="kicker">Kurs 1 · Modul 5 Sammelgut</div>
+  <h1>Übungen: Sammelgut</h1>
+</header>
+<main id="app"></main>
+<main><div id="total">Gesamt: 0 von 0 Punkten</div></main>
+<script>
+const EX = [{"id": "u1", "type": "buttons", "title": "Übung 1 · Welches Papier?", "de": "Frachtbrief, Bordero oder Ladeliste? Wähle das richtige Papier.", "uk": "Накладна, бордеро чи вантажний список? Обери правильний документ.", "opts": ["Frachtbrief", "Bordero", "Ladeliste"], "items": [{"q": "Gilt für die ganze Sammelladung.", "a": "Frachtbrief", "why": "Der Frachtbrief ist das Papier für die gesamte Ladung im Hauptlauf."}, {"q": "Listet alle einzelnen Sendungen auf.", "a": "Bordero", "why": "Das Bordero ist die Liste der Sendungen für den Empfangsspediteur."}, {"q": "Zeigt, welche Sendung auf welchen Stellplatz kommt.", "a": "Ladeliste", "why": "Die Ladeliste (Verladeliste) ist der Plan für Lager und Fahrer."}, {"q": "Dokumentiert den Frachtvertrag zwischen Versandspediteur und Frachtführer.", "a": "Frachtbrief", "why": "Der Frachtbrief dokumentiert den Frachtvertrag; der Versandspediteur ist der Absender."}, {"q": "Grundlage für die Abrechnung zwischen Versand- und Empfangsspediteur.", "a": "Bordero", "why": "Mit dem Bordero rechnen die beiden Spediteure miteinander ab."}, {"q": "Enthält keine Preise und keine kaufmännischen Angaben.", "a": "Ladeliste", "why": "Die Ladeliste dient nur der Kontrolle beim Verladen."}, {"q": "Enthält Hinweise wie Nachnahme und Avis.", "a": "Bordero", "why": "Die Hinweise zu den einzelnen Sendungen stehen im Bordero."}, {"q": "Der Empfangsspediteur plant damit seine Auslieferungstouren.", "a": "Bordero", "why": "Das Bordero zeigt alle Sendungen mit Empfängern – die Grundlage für die Touren."}]}, {"id": "u2", "type": "select", "title": "Übung 2 · Hinweise im Bordero", "de": "Welcher Hinweis passt?", "uk": "Яка позначка підходить?", "items": [{"q": "Der Versender zahlt alle Kosten bis zum Empfänger.", "a": "frei Haus", "opts": ["frei Haus", "unfrei", "Nachnahme", "Avis"]}, {"q": "Der Empfänger zahlt die Kosten.", "a": "unfrei", "opts": ["frei Haus", "unfrei", "Nachnahme", "Avis"]}, {"q": "Der Empfangsspediteur kassiert 850,00 EUR, bevor er die Sendung ausliefert.", "a": "Nachnahme", "opts": ["frei Haus", "unfrei", "Nachnahme", "Avis"]}, {"q": "Der Empfangsspediteur ruft den Empfänger vor der Zustellung an.", "a": "Avis", "opts": ["frei Haus", "unfrei", "Nachnahme", "Avis"]}, {"q": "Der Empfangsspediteur schickt dem Empfänger eine Rechnung über die Frachtkosten.", "a": "unfrei", "opts": ["frei Haus", "unfrei", "Nachnahme", "Avis"]}, {"q": "Der Empfänger bekommt seine Ware erst, wenn er bezahlt hat.", "a": "Nachnahme", "opts": ["frei Haus", "unfrei", "Nachnahme", "Avis"]}, {"q": "Kaufvertrag mit EXW: Welche Frankatur passt in der Regel?", "a": "unfrei", "opts": ["frei Haus", "unfrei", "Nachnahme", "Avis"]}, {"q": "Kaufvertrag mit DAP: Welche Frankatur passt in der Regel?", "a": "frei Haus", "opts": ["frei Haus", "unfrei", "Nachnahme", "Avis"]}]}, {"id": "u3", "type": "select", "title": "Übung 3 · Begegnungsverkehr rechnen", "de": "Rechne Schritt für Schritt. Lenkt der Fahrer hin und zurück zusammen mehr als 4,5 Stunden, macht er am Treffpunkt 45 Minuten Pause. Das Umbrücken dauert 30 Minuten.", "uk": "Рахуй крок за кроком. Якщо водій туди й назад разом керує понад 4,5 години, він робить у місці зустрічі перерву 45 хвилин. Обмін кузовами триває 30 хвилин.", "items": [{"q": "Hamburg – Stuttgart, 660 km, Abfahrt 21:00 Uhr, 75 km/h: Wie weit ist es bis zum Treffpunkt?", "a": "330 km", "opts": ["330 km", "660 km", "165 km", "380 km"]}, {"q": "Hamburg – Stuttgart, 660 km, Abfahrt 21:00 Uhr, 75 km/h: Wie lange fährt der Fahrer bis zum Treffpunkt?", "a": "4 h 24 min", "opts": ["4 h 24 min", "4 h 54 min", "8 h 48 min", "4 h 9 min"]}, {"q": "Hamburg – Stuttgart, 660 km, Abfahrt 21:00 Uhr, 75 km/h: Wann ist er am Treffpunkt?", "a": "1:24 Uhr", "opts": ["1:24 Uhr", "1:54 Uhr", "0:54 Uhr", "2:09 Uhr"]}, {"q": "Hamburg – Stuttgart, 660 km, Abfahrt 21:00 Uhr, 75 km/h: Pause und 30 Minuten Umbrücken: Wann fährt er zurück?", "a": "2:39 Uhr", "opts": ["2:39 Uhr", "1:54 Uhr", "2:09 Uhr", "3:09 Uhr"]}, {"q": "Hamburg – Stuttgart, 660 km, Abfahrt 21:00 Uhr, 75 km/h: Wann ist er wieder zu Hause?", "a": "7:03 Uhr", "opts": ["7:03 Uhr", "6:18 Uhr", "6:33 Uhr", "7:33 Uhr"]}, {"q": "Hamburg – Köln, 420 km, Abfahrt 20:30 Uhr, 70 km/h: Wie weit ist es bis zum Treffpunkt?", "a": "210 km", "opts": ["210 km", "420 km", "105 km", "260 km"]}, {"q": "Hamburg – Köln, 420 km, Abfahrt 20:30 Uhr, 70 km/h: Wie lange fährt der Fahrer bis zum Treffpunkt?", "a": "3 h 0 min", "opts": ["3 h 0 min", "3 h 30 min", "6 h 0 min", "2 h 45 min"]}, {"q": "Hamburg – Köln, 420 km, Abfahrt 20:30 Uhr, 70 km/h: Wann ist er am Treffpunkt?", "a": "23:30 Uhr", "opts": ["23:30 Uhr", "0:00 Uhr", "23:00 Uhr", "0:15 Uhr"]}, {"q": "Hamburg – Köln, 420 km, Abfahrt 20:30 Uhr, 70 km/h: Pause und 30 Minuten Umbrücken: Wann fährt er zurück?", "a": "0:45 Uhr", "opts": ["0:45 Uhr", "0:00 Uhr", "0:15 Uhr", "1:15 Uhr"]}, {"q": "Hamburg – Köln, 420 km, Abfahrt 20:30 Uhr, 70 km/h: Wann ist er wieder zu Hause?", "a": "3:45 Uhr", "opts": ["3:45 Uhr", "3:00 Uhr", "3:15 Uhr", "4:15 Uhr"]}]}, {"id": "u4", "type": "buttons", "title": "Übung 4 · Richtig oder falsch?", "de": "Lies die Aussage. Ist sie richtig oder falsch?", "uk": "Прочитай твердження. Воно правильне чи хибне?", "opts": ["richtig", "falsch"], "items": [{"q": "Im Nachtsprung läuft der Hauptlauf nachts, zugestellt wird am nächsten Morgen.", "a": "richtig", "why": "Tagsüber abholen, nachts Hauptlauf, morgens zustellen – Laufzeit 24 Stunden."}, {"q": "Beim Begegnungsverkehr fährt jeder Fahrer bis zum Ziel der Relation.", "a": "falsch", "why": "Die Fahrer treffen sich in der Mitte, tauschen die Wechselbrücken und fahren zurück."}, {"q": "Das Umbrücken zählt als Pause.", "a": "falsch", "why": "Das Umbrücken ist sonstige Arbeit und keine Pause."}, {"q": "Im Begegnungsverkehr ist der Fahrer morgens wieder zu Hause.", "a": "richtig", "why": "Er verbringt seine Ruhezeit zu Hause, es gibt keine Übernachtungskosten."}, {"q": "Für jede Sendung im Hauptlauf gibt es einen eigenen Frachtbrief.", "a": "falsch", "why": "Für einen Hauptlauf gibt es einen Frachtbrief. Die Sendungen stehen im Bordero."}, {"q": "Den Treffpunkt findest du so: Strecke geteilt durch 2.", "a": "richtig", "why": "Die Fahrer treffen sich ungefähr in der Mitte der Relation."}, {"q": "Die Frankatur steht im Kaufvertrag zwischen Verkäufer und Käufer.", "a": "falsch", "why": "Im Kaufvertrag stehen die Incoterms. Die Frankatur steht im Speditionsauftrag und im Bordero."}, {"q": "Die Incoterms regeln Kosten und Risiko zwischen Verkäufer und Käufer.", "a": "richtig", "why": "Die Incoterms gehören zum Kaufvertrag. Die Frankatur regelt nur, wer den Spediteur bezahlt."}, {"q": "Die Frankatur regelt, wer uns als Spediteur für den Transport bezahlt.", "a": "richtig", "why": "Frei Haus zahlt der Versender, unfrei der Empfänger."}]}, {"id": "u5", "type": "gap", "title": "Übung 5 · Lückentext", "de": "Setze die Fachbegriffe ein. Jeder Begriff passt genau einmal.", "uk": "Встав фахові терміни. Кожен термін підходить лише один раз.", "items": [{"q": "Das ___ ist die Liste aller Sendungen für den Empfangsspediteur.", "a": "Bordero"}, {"q": "Die ___ ist der Plan für Lager und Fahrer.", "a": "Ladeliste"}, {"q": "Die ___ zeigt, wer die Kosten trägt.", "a": "Frankatur"}, {"q": "Bei einer ___ kassiert der Empfangsspediteur vor der Auslieferung.", "a": "Nachnahme"}, {"q": "Ein ___ kündigt die Zustellung vorher an.", "a": "Avis"}, {"q": "Das Bordero ist auch die Grundlage für die ___ zwischen den Spediteuren.", "a": "Abrechnung"}, {"q": "Tagsüber abholen, nachts Hauptlauf, morgens zustellen: Das ist der ___.", "a": "Nachtsprung"}, {"q": "Im Sammelgut ist die ___ oft nur 24 Stunden.", "a": "Laufzeit"}, {"q": "Den ___ findest du mit: Strecke geteilt durch 2.", "a": "Treffpunkt"}, {"q": "Das Tauschen der Wechselbrücken heißt ___.", "a": "Umbrücken"}], "bank": ["Abrechnung", "Avis", "Bordero", "Frankatur", "Ladeliste", "Laufzeit", "Nachnahme", "Nachtsprung", "Treffpunkt", "Umbrücken"]}, {"id": "u6", "type": "match", "title": "Übung 6 · Wörter verbinden", "de": "Klicke links auf ein deutsches Wort und rechts auf die ukrainische Übersetzung.", "uk": "Натисни ліворуч на німецьке слово, а праворуч – на український переклад.", "items": [{"q": "das Bordero", "a": "бордеро (перелік відправлень)"}, {"q": "die Ladeliste", "a": "вантажний список (план завантаження)"}, {"q": "die Frankatur", "a": "умови оплати перевезення (франкатура)"}, {"q": "die Nachnahme", "a": "накладений платіж"}, {"q": "das Avis", "a": "повідомлення про доставку (авізо)"}, {"q": "der Nachtsprung", "a": "нічне перевезення (доставка за ніч)"}, {"q": "der Treffpunkt", "a": "місце зустрічі"}, {"q": "die Laufzeit", "a": "термін доставки"}]}];
+const state = {};
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function el(tag, attrs, html) { const e = document.createElement(tag); Object.assign(e, attrs || {}); if (html !== undefined) e.innerHTML = html; return e; }
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function build(ex) {
+  const card = el('section', {className: 'card', id: ex.id});
+  card.append(el('h2', {}, esc(ex.title)));
+  card.append(el('p', {className: 'instr'}, esc(ex.de) + '<span lang="uk">' + esc(ex.uk) + '</span>'));
+  const box = el('div'); card.append(box);
+  state[ex.id] = {score: 0, max: ex.items.length};
+  if (ex.type === 'select' || ex.type === 'gap') {
+    ex.items.forEach((it, i) => {
+      const row = el('div', {className: 'row'});
+      const opts = ex.type === 'gap' ? ex.bank : it.opts;
+      const sel = '<select data-i="' + i + '"><option value="">– wählen –</option>' + opts.map(o => '<option>' + esc(o) + '</option>').join('') + '</select>';
+      if (ex.type === 'gap') row.append(el('div', {className: 'q'}, (i + 1) + '. ' + esc(it.q).replace('___', '<span class="gapsel">' + sel + '</span>')));
+      else { row.append(el('div', {className: 'q'}, esc(it.q))); row.insertAdjacentHTML('beforeend', sel); }
+      box.append(row);
+    });
+  } else if (ex.type === 'buttons') {
+    ex.items.forEach((it, i) => {
+      const row = el('div', {className: 'row'});
+      row.append(el('div', {className: 'q'}, esc(it.q)));
+      const o = el('div', {className: 'opts'});
+      ex.opts.forEach(op => {
+        const b = el('button', {className: 'opt', type: 'button'}, esc(op));
+        b.setAttribute('aria-pressed', 'false'); b.dataset.v = op; b.dataset.i = i;
+        b.onclick = () => { o.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+        o.append(b);
+      });
+      row.append(o);
+      if (it.why) row.append(el('div', {className: 'why'}, esc(it.why)));
+      box.append(row);
+    });
+  } else if (ex.type === 'match') {
+    const m = el('div', {className: 'match'});
+    const L = el('div', {className: 'col'}), R = el('div', {className: 'col'});
+    let pick = null;
+    shuffle(ex.items).forEach(it => { const b = el('button', {className: 'mbtn', type: 'button'}, esc(it.q)); b.dataset.k = it.q; L.append(b); });
+    shuffle(ex.items).forEach(it => { const b = el('button', {className: 'mbtn', type: 'button', lang: 'uk'}, esc(it.a)); b.dataset.k = it.q; R.append(b); });
+    L.onclick = e => { const b = e.target.closest('.mbtn'); if (!b || b.classList.contains('done')) return; L.querySelectorAll('.mbtn').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); pick = b; };
+    R.onclick = e => {
+      const b = e.target.closest('.mbtn'); if (!b || !pick || b.classList.contains('done')) return;
+      if (b.dataset.k === pick.dataset.k) { b.classList.add('done'); pick.classList.add('done'); pick.classList.remove('sel'); pick = null; }
+      else { b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 600); state[ex.id].errors = (state[ex.id].errors || 0) + 1; }
+      updateMatch(ex, card);
+    };
+    m.append(L, R); box.append(m);
+  }
+  const act = el('div', {className: 'actions'});
+  const score = el('span', {className: 'score'});
+  if (ex.type !== 'match') {
+    const c = el('button', {className: 'check', type: 'button'}, 'Prüfen'); c.onclick = () => check(ex, card, score); act.append(c);
+    const s = el('button', {className: 'solve', type: 'button'}, 'Lösung zeigen'); s.onclick = () => solve(ex, card, score); act.append(s);
+  }
+  const r = el('button', {className: 'reset', type: 'button'}, 'Neu starten');
+  r.onclick = () => { const n = build(ex); card.replaceWith(n); state[ex.id].score = 0; total(); };
+  act.append(r, score);
+  card.append(act);
+  card._score = score;
+  return card;
+}
+function answerOf(ex, card, i) {
+  if (ex.type === 'buttons') { const b = card.querySelector('.opt[data-i="' + i + '"][aria-pressed="true"]'); return b ? b.dataset.v : ''; }
+  return card.querySelector('select[data-i="' + i + '"]').value;
+}
+function check(ex, card, score) {
+  let n = 0;
+  card.querySelectorAll('.row').forEach((row, i) => {
+    const ok = answerOf(ex, card, i) === ex.items[i].a;
+    row.classList.toggle('ok', ok); row.classList.toggle('bad', !ok); row.classList.add('checked');
+    if (ok) n++;
+  });
+  state[ex.id].score = n;
+  score.textContent = n + ' von ' + ex.items.length + ' richtig';
+  total();
+}
+function solve(ex, card, score) {
+  ex.items.forEach((it, i) => {
+    if (ex.type === 'buttons') card.querySelectorAll('.opt[data-i="' + i + '"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === it.a));
+    else card.querySelector('select[data-i="' + i + '"]').value = it.a;
+  });
+  card.querySelectorAll('.row').forEach(r => { r.classList.remove('bad'); r.classList.add('ok', 'checked'); });
+  score.textContent = 'Lösung angezeigt';
+}
+function updateMatch(ex, card) {
+  const done = card.querySelectorAll('.col:first-child .mbtn.done').length;
+  state[ex.id].score = Math.max(0, done - (state[ex.id].errors || 0));
+  card._score.textContent = done + ' von ' + ex.items.length + ' verbunden' + (state[ex.id].errors ? ' · ' + state[ex.id].errors + ' Fehlversuche' : '');
+  total();
+}
+function total() {
+  let s = 0, m = 0; for (const k in state) { s += state[k].score; m += state[k].max; }
+  document.getElementById('total').textContent = 'Gesamt: ' + s + ' von ' + m + ' Punkten';
+}
+const app = document.getElementById('app');
+EX.forEach(ex => app.append(build(ex)));
+total();
+</script>
+</body>
+</html>
