@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+    <html lang="de">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kurs 0 · Modul 2 – Text 2: E-Terms</title>
+    <style>
+    :root { --ink:#23272E; --navy:#23272E; --accent:#B83A2B; --soft:#F5F5F3; --line:#E6E6E3; --muted:#5B616B; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color:var(--ink); background:#fff; line-height:1.6; font-size:18px; }
+    header { padding:24px 20px 8px; max-width:820px; margin:0 auto; }
+    header .kicker { color:var(--muted); font-size:15px; }
+    h1 { margin:4px 0 12px; color:var(--navy); font-size:30px; line-height:1.25; }
+    main { max-width:820px; margin:0 auto; padding:16px 20px 60px; }
+    .levelbar { position:sticky; top:0; z-index:5; background:var(--navy); color:#fff; }
+    .levelbar .inner { max-width:820px; margin:0 auto; padding:10px 20px; display:grid; grid-template-columns:auto 1fr; gap:10px 14px; align-items:center; }
+    @media (max-width:560px) { .levelbar .inner { grid-template-columns:1fr; gap:6px; } }
+    .levelbar .lbl { font-weight:700; font-size:16px; }
+    .levelbar .lbl [lang=uk] { font-weight:400; color:#E6E6E3; }
+    .levels { display:flex; gap:8px; flex-wrap:wrap; }
+    .levels button { border:2px solid #fff; background:transparent; color:#fff; padding:6px 16px; border-radius:20px; font-size:16px; cursor:pointer; font-family:inherit; }
+    .levels button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+    .hint { background:var(--soft); border-radius:10px; padding:10px 14px; font-size:15px; margin:12px 0 20px; }
+    .hint [lang=uk] { color:var(--muted); display:block; }
+    h2 { color:var(--navy); font-size:22px; margin:28px 0 6px; }
+    .term { font-weight:700; border-bottom:2px dotted var(--accent); cursor:help; }
+    .term:focus { outline:2px solid var(--accent); outline-offset:2px; }
+    #tip { position:absolute; z-index:10; display:none; background:var(--navy); color:#fff; border-radius:10px; padding:10px 12px; max-width:320px; box-shadow:0 4px 16px rgba(0,0,0,.2); font-size:16px; line-height:1.4; }
+    #tip .de { font-weight:700; }
+    #tip .art { color:#E6E6E3; font-size:14px; }
+    #tip .uk { margin:4px 0 8px; font-size:17px; }
+    #tip button, .say { font-family:inherit; font-size:14px; border:0; border-radius:14px; padding:4px 10px; cursor:pointer; }
+    #tip button { background:var(--accent); color:#fff; margin-right:6px; }
+    .say { background:var(--soft); color:var(--navy); border:1px solid var(--line); }
+    .say:hover { background:#ECECEA; }
+    section.level { display:none; }
+    section.level.active { display:block; }
+    .tcard, .hcard { display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:26px 0 10px; }
+    .hcard { background:#F8E6E3; border-color:#E6E6E3; margin-top:30px; }
+    .hcard h2 { margin:0; }
+    .tcode { background:var(--navy); color:#fff; font-weight:700; font-size:20px; letter-spacing:1px; border-radius:8px; padding:6px 12px; min-width:44px; text-align:center; }
+    .tname { font-weight:700; color:var(--navy); font-size:18px; line-height:1.2; }
+    .hcard .tname { font-size:21px; }
+    .tname small { display:block; font-weight:400; color:var(--muted); font-size:14px; }
+    .ttags { margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; }
+    .tag { background:#fff; border:1px solid var(--line); border-radius:12px; padding:2px 10px; font-size:13px; color:var(--ink); }
+    .merke { border:2px solid var(--navy); background:#F8E6E3; border-radius:12px; padding:12px 16px; margin:22px 0 8px; }
+    .merke-lbl { display:inline-block; background:var(--navy); color:#fff; font-weight:700; font-size:14px; border-radius:6px; padding:2px 10px; margin-bottom:6px; }
+    .merke-lbl [lang=uk] { font-weight:400; color:#E6E6E3; }
+    .merke p { margin:4px 0 0; font-weight:600; }
+    .ua { display:none; color:#4A4F57; font-size:16px; background:var(--soft); border-radius:8px; padding:8px 12px; margin:-6px 0 18px; }
+    .ua p { margin:0 0 8px; }
+    div.ua { margin-top:10px; }
+    body.show-ua .ua { display:block; }
+    .uabtn { border:2px solid #fff; background:transparent; color:#fff; padding:6px 14px; border-radius:20px; font-size:15px; cursor:pointer; font-family:inherit; }
+    .uabtn[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+    details { margin-top:40px; border-top:1px solid var(--line); padding-top:16px; }
+    summary { cursor:pointer; font-size:20px; color:var(--navy); font-weight:700; }
+    table { border-collapse:collapse; width:100%; margin-top:12px; font-size:16px; }
+    td { border-bottom:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+    td .art { color:var(--muted); font-size:14px; }
+    td.aud { white-space:nowrap; }
+    #voicemsg { display:none; background:#FFF4E5; border-radius:8px; padding:8px 12px; font-size:15px; margin:10px 0; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="mglc-design-a">
+/* MGLC Design A (Dez. 2026) – Onboarding, alle Seiten */
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+button, select, input, textarea { font-family: inherit; }
+.brandbar { border-bottom:1px solid #E6E6E3; background:#fff; }
+.brandbar .inner { max-width:820px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.brandbar .logo { position:relative; width:30px; height:30px; flex:none; }
+.brandbar .logo i { position:absolute; display:block; }
+.brandbar .logo i:first-child { left:0; bottom:0; width:23px; height:23px; background:#B83A2B; border-radius:3px; }
+.brandbar .logo i:last-child { right:0; top:0; width:12px; height:12px; background:#5B616B; border-radius:2px; }
+.brandbar .name { display:flex; flex-direction:column; line-height:1.15; color:#23272E; }
+.brandbar .name b { font-size:16px; }
+.brandbar .name small { font-size:13px; color:#5B616B; }
+.kicker { color:#B83A2B !important; font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
+.merke, .merkbox { background:#F8E6E3; border:0; border-radius:12px; }
+.merke-lbl { background:#B83A2B; border-radius:999px; padding:2px 12px; }
+.check, #submit { border-radius:8px; min-height:44px; }
+#total { border-radius:16px; }
+/* MGLC Design A (Dez. 2026) – Onboarding-Textseiten */
+:root { --ink:#23272E; --navy:#23272E; --accent:#B83A2B; --soft:#F5F5F3; --line:#E6E6E3; --muted:#5B616B; }
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; font-size:17px; line-height:1.65; color:var(--ink); }
+header { padding:32px 20px 16px; }
+header .kicker { color:var(--accent); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+h1 { color:var(--ink); font-size:36px; font-weight:800; letter-spacing:-0.02em; line-height:1.1; margin:8px 0 8px; }
+h2 { color:var(--ink); font-weight:700; letter-spacing:-0.01em; }
+.levelbar { background:var(--soft); color:var(--ink); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.levelbar .lbl { font-size:15px; font-weight:600; color:#4A4F57; }
+.levelbar .lbl [lang=uk] { color:var(--muted); font-weight:400; }
+.levels button, .uabtn { border:1px solid #C9CCD1; background:#fff; color:var(--ink); border-radius:8px; min-height:44px; padding:0 18px; font-size:15px; font-weight:600; }
+.levels button[aria-pressed="true"], .uabtn[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+.hint { background:var(--soft); border-radius:12px; padding:14px 18px; color:#4A4F57; }
+.hint [lang=uk] { color:var(--muted); }
+.term { border-bottom:2px dotted var(--accent); }
+.term:focus { outline-color:var(--accent); }
+#tip { background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:0 8px 24px rgba(35,39,46,.14); }
+#tip .art { color:var(--muted); }
+#tip .uk { color:var(--accent); font-weight:600; }
+#tip button { background:var(--ink); color:#fff; border-radius:8px; min-height:36px; padding:4px 12px; }
+#tip button + button { background:#fff; color:var(--ink); border:1px solid #C9CCD1; }
+.say { background:#fff; color:var(--ink); border:1px solid #C9CCD1; border-radius:8px; }
+.say:hover { background:var(--soft); }
+.tcard, .hcard { background:var(--soft); border:0; border-radius:12px; padding:12px 14px; }
+.hcard { background:var(--soft); }
+.tcode { background:var(--accent); border-radius:10px; }
+.tname { color:var(--ink); }
+.tag { border-color:var(--line); border-radius:999px; padding:3px 11px; font-weight:600; color:#4A4F57; }
+.ua { color:#4A4F57; background:var(--soft); border-radius:10px; }
+summary { color:var(--ink); }
+#voicemsg { background:#F8E6E3; border-radius:10px; }
+</style>
+</head>
+    <body>
+<div class="brandbar"><div class="inner"><span class="logo" aria-hidden="true"><i></i><i></i></span><span class="name"><b>Onboarding Spedition</b><small>Kurs 0 · Grundlagen der Spedition</small></span></div></div>
+    <header>
+      <div class="kicker">Kurs 0 · Modul 2 Incoterms · Text 2 von 5 · passend zu Video 2</div>
+      <h1>E-Terms</h1>
+    </header>
+    <nav class="levelbar" aria-label="Sprachniveau wählen">
+      <div class="inner">
+        <span class="lbl">Sprachniveau <span lang="uk">/ Рівень мови</span>:</span>
+        <div class="levels" role="group">
+          <button data-level="a2" aria-pressed="false">1 – einfach</button>
+          <button data-level="b1" aria-pressed="true">2 – mittel</button>
+          <button data-level="orig" aria-pressed="false">3 – Original</button>
+        </div>
+        
+      </div>
+    </nav>
+    <main>
+      <div class="hint">Fahre mit der Maus über ein <span class="term" style="cursor:default">markiertes Wort</span> oder tippe darauf. Du siehst die Übersetzung und kannst das Wort anhören.
+        <span lang="uk">Наведи курсор на <b>виділене слово</b> або торкнися його – побачиш переклад і зможеш прослухати слово.</span></div>
+      <div id="voicemsg"></div>
+      <section class="level active" id="b1"><div class="hcard"><span class="tcode">2</span><h2 class="tname">E-Terms<small lang="uk">Терміни групи E</small></h2><span class="ttags"><span class="tag">EXW</span></span></div>
+<div class="tcard"><span class="tcode">EXW</span><span class="tname">Ex Works<small>ab Werk</small></span><span class="ttags"><span class="tag">alle Verkehrsträger</span><span class="tag">Collect</span><span class="tag">Ein-Punkt</span></span></div>
+<p>Zur E-Gruppe gehört nur ein Incoterm: <span class="term" tabindex="0" data-k="EXW">EXW</span>, auf Englisch Ex Works, auf Deutsch ab Werk. EXW ist ein <span class="term" tabindex="0" data-k="Collect-Term">Collect-Term</span>. Das bedeutet: Der Käufer zahlt den <span class="term" tabindex="0" data-k="Haupttransport">Haupttransport</span>. Denn die Kosten gehen schon bei der <span class="term" tabindex="0" data-k="Bereitstellung">Bereitstellung</span> der Sendung am Lager des Verkäufers auf den Käufer über. Auch die Gefahr geht am Lager des Verkäufers über. Der Käufer trägt also das Risiko für den kompletten Transport. EXW ist der einzige Incoterm, bei dem der Käufer die <span class="term" tabindex="0" data-k="Ausfuhrzollabfertigung">Ausfuhrzollabfertigung</span> erledigen muss. In der Praxis macht das aber oft trotzdem der Verkäufer. Liegen Gefahren- und Kostenübergang an einem Ort, nennt man das eine <span class="term" tabindex="0" data-k="Ein-Punkt-Klausel">Ein-Punkt-Klausel</span>.</p>
+<p>In unserem Beispiel gehen Gefahr und Kosten bei der Bereitstellung der Sendung am Lager in Prag über, und zwar unverladen. EXW ist damit die <span class="term" tabindex="0" data-k="Minimalverpflichtung">Minimalverpflichtung</span> für den Verkäufer. Er muss die Sendung nur bereitstellen. EXW kann man für alle Transportarten verwenden, also für Land, See und Luft.</p>
+<div class="merke"><span class="merke-lbl">Merke <span lang="uk">/ Запам’ятай</span></span><p>EXW ist die Minimalverpflichtung des Verkäufers. Gefahr und Kosten gehen am Lager des Verkäufers über, unverladen. Der Käufer zahlt den Haupttransport und macht sogar die Ausfuhrzollabfertigung.</p></div></section>
+      <section class="level" id="a2"><div class="hcard"><span class="tcode">2</span><h2 class="tname">E-Terms<small lang="uk">Терміни групи E</small></h2><span class="ttags"><span class="tag">EXW</span></span></div>
+<div class="tcard"><span class="tcode">EXW</span><span class="tname">Ex Works<small>ab Werk</small></span><span class="ttags"><span class="tag">alle Verkehrsträger</span><span class="tag">Collect</span><span class="tag">Ein-Punkt</span></span></div>
+<p>In der E-Gruppe gibt es nur einen Incoterm: <span class="term" tabindex="0" data-k="EXW">EXW</span>. Das heißt Ex Works oder ab Werk.</p>
+<ul><li>Wer zahlt den <span class="term" tabindex="0" data-k="Haupttransport">Haupttransport</span>? Der Käufer. Das heißt <span class="term" tabindex="0" data-k="Collect-Term">Collect-Term</span>.</li><li>Wo gehen Gefahr und Kosten über? Am Lager des Verkäufers. Die Ware steht dort bereit. Das heißt <span class="term" tabindex="0" data-k="Bereitstellung">Bereitstellung</span>. Die Ware ist noch nicht verladen.</li><li>Wer macht die <span class="term" tabindex="0" data-k="Ausfuhrzollabfertigung">Ausfuhrzollabfertigung</span>? Der Käufer. Das gibt es nur bei EXW. In der Praxis macht es aber oft der Verkäufer.</li></ul>
+<p>Gefahr und Kosten gehen am selben Ort über. Das heißt <span class="term" tabindex="0" data-k="Ein-Punkt-Klausel">Ein-Punkt-Klausel</span>.</p>
+<p>In unserem Beispiel stellt der Verkäufer die Ware im Lager in Prag bereit. Mehr muss er nicht tun. Das ist die <span class="term" tabindex="0" data-k="Minimalverpflichtung">Minimalverpflichtung</span> für den Verkäufer. EXW passt für Land, See und Luft.</p>
+<div class="merke"><span class="merke-lbl">Merke <span lang="uk">/ Запам’ятай</span></span><p>EXW: Der Verkäufer macht am wenigsten. Gefahr und Kosten gehen am Lager des Verkäufers über. Der Käufer zahlt den Transport und macht die Ausfuhr.</p></div></section>
+      <section class="level" id="orig"><div class="hcard"><span class="tcode">2</span><h2 class="tname">E-Terms<small lang="uk">Терміни групи E</small></h2><span class="ttags"><span class="tag">EXW</span></span></div>
+<div class="tcard"><span class="tcode">EXW</span><span class="tname">Ex Works<small>ab Werk</small></span><span class="ttags"><span class="tag">alle Verkehrsträger</span><span class="tag">Collect</span><span class="tag">Ein-Punkt</span></span></div>
+<p>Die E-Gruppe umfasst nur einen Incoterm, nämlich <span class="term" tabindex="0" data-k="EXW">EXW</span> (Ex Works / ab Werk). Dabei handelt es sich um einen <span class="term" tabindex="0" data-k="Collect-Term">Collect-Term</span>, d. h. der Käufer zahlt den <span class="term" tabindex="0" data-k="Haupttransport">Haupttransport</span>, da der Kostenübergang schon bei <span class="term" tabindex="0" data-k="Bereitstellung">Bereitstellung</span> der Sendung am Lager des Verkäufers liegt. Der Gefahrenübergang liegt ebenfalls am Lager des Verkäufers, sodass der Käufer die Gefahr von Verlust oder Beschädigung auf dem kompletten Transport tragen muss. EXW ist der einzige Incoterm, bei dem der Käufer die <span class="term" tabindex="0" data-k="Ausfuhrzollabfertigung">Ausfuhrzollabfertigung</span> erledigen muss, obwohl das in der Realität häufig trotzdem der Verkäufer übernimmt. Einen Incoterm, bei dem Gefahren- und Kostenübergang an einem Ort liegen, nennt man eine <span class="term" tabindex="0" data-k="Ein-Punkt-Klausel">Ein-Punkt-Klausel</span>.</p>
+<p>Für unser Beispiel gilt also, dass Gefahren- und Kostenübergang bei Bereitstellung der Sendung am Lager in Prag (unverladen) liegen. EXW ist somit die <span class="term" tabindex="0" data-k="Minimalverpflichtung">Minimalverpflichtung</span> für den Verkäufer, der nichts tun muss, als die Sendung bereitzustellen. EXW kann für alle Transportarten (Land, See, Luft) verwendet werden.</p>
+<div class="merke"><span class="merke-lbl">Merke <span lang="uk">/ Запам’ятай</span></span><p>EXW = Minimalverpflichtung des Verkäufers. Gefahr und Kosten gehen bei Bereitstellung am Lager des Verkäufers über, unverladen. Der Käufer zahlt den Haupttransport (Collect-Term) und erledigt sogar die Ausfuhrzollabfertigung.</p></div></section>
+      <details>
+        <summary>Fachbegriffe in diesem Text (7) – Deutsch – Українська</summary>
+        <table><tr><td><b>Ausfuhrzollabfertigung</b><br><span class="art">die, -en · auch: zur Ausfuhr freimachen</span></td><td lang="uk">експортне митне оформлення</td><td class="aud"><button class="say" data-say="Ausfuhrzollabfertigung" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="експортне митне оформлення" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr>
+<tr><td><b>Bereitstellung</b><br><span class="art">die, -en</span></td><td lang="uk">надання товару в розпорядження</td><td class="aud"><button class="say" data-say="Bereitstellung" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="надання товару в розпорядження" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr>
+<tr><td><b>Collect-Term</b><br><span class="art">der, -s</span></td><td lang="uk">термін Collect (основне перевезення оплачує покупець)</td><td class="aud"><button class="say" data-say="Collect-Term" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="термін Collect (основне перевезення оплачує покупець)" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr>
+<tr><td><b>Ein-Punkt-Klausel</b><br><span class="art">die, -n</span></td><td lang="uk">однопунктове правило</td><td class="aud"><button class="say" data-say="Ein-Punkt-Klausel" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="однопунктове правило" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr>
+<tr><td><b>EXW</b><br><span class="art">Ex Works · ab Werk</span></td><td lang="uk">франко-завод</td><td class="aud"><button class="say" data-say="EXW" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="франко-завод" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr>
+<tr><td><b>Haupttransport</b><br><span class="art">der, -e</span></td><td lang="uk">основне перевезення</td><td class="aud"><button class="say" data-say="Haupttransport" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="основне перевезення" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr>
+<tr><td><b>Minimalverpflichtung</b><br><span class="art">die (nur Singular)</span></td><td lang="uk">мінімальні зобов’язання (продавця)</td><td class="aud"><button class="say" data-say="Minimalverpflichtung" data-lang="de" aria-label="Deutsch anhören">DE ▶</button> <button class="say" data-say="мінімальні зобов’язання (продавця)" data-lang="uk" aria-label="Ukrainisch anhören">UA ▶</button></td></tr></table>
+      </details>
+    </main>
+    <div id="tip" role="tooltip"></div>
+    <script>
+    const GL = {"Kaufvertrag": {"art": "der, -verträge", "uk": "договір купівлі-продажу"}, "Käufer": {"art": "der, -", "uk": "покупець"}, "Verkäufer": {"art": "der, -", "uk": "продавець"}, "Verkehrsträger": {"art": "der, -", "uk": "вид транспорту"}, "Ausfuhrzollabfertigung": {"art": "die, -en · auch: zur Ausfuhr freimachen", "uk": "експортне митне оформлення"}, "benannter Ort": {"art": "der, -e", "uk": "узгоджене місце"}, "Bereitstellung": {"art": "die, -en", "uk": "надання товару в розпорядження"}, "Bestimmungshafen": {"art": "der, -häfen", "uk": "порт призначення"}, "Collect-Term": {"art": "der, -s", "uk": "термін Collect (основне перевезення оплачує покупець)"}, "Dispositionsübergang": {"art": "der (nur Singular)", "uk": "перехід права/обов’язку розпоряджатися перевезенням"}, "Eigentumsübergang": {"art": "der (nur Singular)", "uk": "перехід права власності"}, "Ein-Punkt-Klausel": {"art": "die, -n", "uk": "однопунктове правило"}, "Einfuhrabgaben": {"art": "die (meist Plural)", "uk": "ввізні митні платежі"}, "Einfuhrzollabfertigung": {"art": "die, -en", "uk": "імпортне митне оформлення"}, "Entladung": {"art": "die, -en", "uk": "розвантаження"}, "erster Frachtführer": {"art": "der, -", "uk": "перший перевізник"}, "Frei-Haus-Klausel": {"art": "die, -n", "uk": "умова поставки до складу покупця"}, "Gefahrenübergang": {"art": "der (nur Singular)", "uk": "перехід ризику"}, "Haupttransport": {"art": "der, -e", "uk": "основне перевезення"}, "Incoterms": {"art": "die (Plural)", "uk": "Інкотермс"}, "Incoterms 2020": {"art": "die (Plural)", "uk": "Інкотермс 2020"}, "International Chamber of Commerce (ICC)": {"art": "die · dt.: Internationale Handelskammer", "uk": "Міжнародна торгова палата (МТП)"}, "Klausel": {"art": "die, -n", "uk": "правило; умова"}, "Kostenübergang": {"art": "der (nur Singular)", "uk": "перехід витрат"}, "Längsseite des Schiffs": {"art": "die", "uk": "вздовж борту судна"}, "Lieferbedingung": {"art": "die, -en", "uk": "умова поставки"}, "Maximalverpflichtung": {"art": "die (nur Singular)", "uk": "максимальні зобов’язання (продавця)"}, "Minimalverpflichtung": {"art": "die (nur Singular)", "uk": "мінімальні зобов’язання (продавця)"}, "Prepaid-Term": {"art": "der, -s", "uk": "термін Prepaid (основне перевезення оплачує продавець)"}, "Seeverkehrsklausel": {"art": "die, -n", "uk": "правило лише для морського транспорту"}, "Transportversicherung": {"art": "die, -en", "uk": "страхування вантажу"}, "Verladung": {"art": "die, -en", "uk": "завантаження"}, "Verschiffungshafen": {"art": "der, -häfen", "uk": "порт відвантаження"}, "Zwei-Punkt-Klausel": {"art": "die, -n", "uk": "двопунктове правило"}, "EXW": {"art": "Ex Works · ab Werk", "uk": "франко-завод"}, "FCA": {"art": "Free Carrier · frei Frachtführer", "uk": "франко-перевізник"}, "FAS": {"art": "Free Alongside Ship · frei Längsseite Schiff", "uk": "франко вздовж борту судна"}, "FOB": {"art": "Free on Board · frei an Bord", "uk": "франко-борт"}, "CPT": {"art": "Carriage Paid To · frachtfrei", "uk": "перевезення оплачено до"}, "CIP": {"art": "Carriage and Insurance Paid To · frachtfrei versichert", "uk": "перевезення та страхування оплачено до"}, "CFR": {"art": "Cost and Freight · Kosten und Fracht", "uk": "вартість і фрахт"}, "CIF": {"art": "Cost, Insurance and Freight · Kosten, Versicherung und Fracht", "uk": "вартість, страхування і фрахт"}, "DAP": {"art": "Delivered at Place · geliefert benannter Ort", "uk": "поставка в місці призначення"}, "DPU": {"art": "Delivered at Place Unloaded · geliefert benannter Ort entladen", "uk": "поставка в місці призначення з розвантаженням"}, "DDP": {"art": "Delivered Duty Paid · geliefert verzollt", "uk": "поставка зі сплатою мита"}};
+    const ub = document.querySelector('.uabtn');
+    if (ub) ub.addEventListener('click', () => { const on = ub.getAttribute('aria-pressed') !== 'true'; ub.setAttribute('aria-pressed', on); document.body.classList.toggle('show-ua', on); });
+    // Fassung umschalten
+    document.querySelectorAll('.levels button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.levels button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      document.querySelectorAll('section.level').forEach(s => s.classList.toggle('active', s.id === b.dataset.level));
+      hideTip(true);
+      window.scrollTo({top:0});
+    }));
+    // Sprachausgabe
+    let voices = [];
+    function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+    if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+    function say(text, lang) {
+      const msg = document.getElementById('voicemsg');
+      if (!window.speechSynthesis) { msg.textContent = 'Dieser Browser unterstützt keine Sprachausgabe.'; msg.style.display = 'block'; return; }
+      const code = lang === 'uk' ? 'uk' : 'de';
+      const v = voices.find(x => x.lang && x.lang.toLowerCase().startsWith(code));
+      if (!v && code === 'uk') {
+        msg.textContent = 'Auf diesem Gerät ist keine ukrainische Stimme installiert. / На цьому пристрої не встановлено українського голосу.';
+        msg.style.display = 'block'; return;
+      }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = code === 'uk' ? 'uk-UA' : 'de-DE';
+      if (v) u.voice = v;
+      u.rate = 0.9;
+      speechSynthesis.speak(u);
+    }
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-say]');
+      if (b) say(b.dataset.say, b.dataset.lang);
+    });
+    // Tooltip
+    const tip = document.getElementById('tip');
+    let pinned = null, hideTimer = null;
+    function showTip(el) {
+      clearTimeout(hideTimer);
+      const k = el.dataset.k, g = GL[k];
+      tip.innerHTML = '<div class="de">' + k + '</div><div class="art">' + g.art + '</div><div class="uk" lang="uk">' + g.uk + '</div>' +
+        '<button data-say="' + k + '" data-lang="de">DE ▶</button><button data-say="' + g.uk + '" data-lang="uk">UA ▶</button>';
+      tip.style.display = 'block';
+      const r = el.getBoundingClientRect();
+      let left = r.left + window.scrollX;
+      const maxLeft = window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 8;
+      tip.style.left = Math.max(8, Math.min(left, maxLeft)) + 'px';
+      tip.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    }
+    function hideTip(force) {
+      if (pinned && !force) return;
+      pinned = null;
+      tip.style.display = 'none';
+    }
+    document.querySelectorAll('section .term').forEach(el => {
+      el.addEventListener('mouseenter', () => { if (!pinned) showTip(el); });
+      el.addEventListener('mouseleave', () => { hideTimer = setTimeout(() => hideTip(false), 300); });
+      el.addEventListener('focus', () => showTip(el));
+      el.addEventListener('click', e => { e.stopPropagation(); pinned = el; showTip(el); });
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pinned = el; showTip(el); } });
+    });
+    tip.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+    tip.addEventListener('mouseleave', () => { hideTimer = setTimeout(() => hideTip(false), 300); });
+    document.addEventListener('click', e => { if (!e.target.closest('#tip') && !e.target.closest('.term')) hideTip(true); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(true); });
+    </script>
+    </body>
+    </html>
